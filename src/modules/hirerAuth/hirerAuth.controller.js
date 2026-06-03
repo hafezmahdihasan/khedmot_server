@@ -13,14 +13,14 @@ import {
 import Hirer from "./hirer.model.js";
 import AppError from "../../utils/AppError.js";
 
-const registerController = asyncHandler(async (req, res, next) => {
+const registerController = asyncHandler(async (req, res) => {
   const hirer = await HirerAuthService.register(req.body);
 
   const tokens = generateHirerToken({ id: hirer._id });
 
   setRefreshTokenCookie(res, "hirer_refresh_token", tokens.refreshToken);
 
-  res.status(StatusCodes.CREATED).json({
+  return res.status(StatusCodes.CREATED).json({
     success: true,
     message: "Registration successful",
     data: {
@@ -30,7 +30,7 @@ const registerController = asyncHandler(async (req, res, next) => {
   });
 });
 
-const loginController = asyncHandler(async (req, res, next) => {
+const loginController = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   const hirer = await HirerAuthService.login(email, password);
@@ -46,7 +46,7 @@ const loginController = asyncHandler(async (req, res, next) => {
   delete hirerObj.resetToken;
   delete hirerObj.resetTokenExpiry;
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Login successful",
     data: {
@@ -94,7 +94,7 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     delete hirerObj.resetToken;
     delete hirerObj.resetTokenExpiry;
 
-    res.status(StatusCodes.OK).json({
+    return res.status(StatusCodes.OK).json({
       success: true,
       message: "Token refreshed successfully",
       data: {
@@ -106,26 +106,26 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     clearAllTokenCookies(res, ["hirer_refresh_token"]);
     return next(
       new AppError(
-        "Invalid or expired refresh token",
+        error.message || "Invalid or expired refresh token",
         StatusCodes.UNAUTHORIZED,
       ),
     );
   }
 });
 
-const logoutController = asyncHandler(async (req, res, next) => {
+const logoutController = asyncHandler(async (req, res) => {
   clearAllTokenCookies(res, ["hirer_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Logged out successfully",
   });
 });
 
-const changePasswordController = asyncHandler(async (req, res, next) => {
+const changePasswordController = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
 
-  const result = await HirerAuthService.changePassword(
+  await HirerAuthService.changePassword(
     req.hirer._id,
     currentPassword,
     newPassword,
@@ -133,27 +133,31 @@ const changePasswordController = asyncHandler(async (req, res, next) => {
 
   clearAllTokenCookies(res, ["hirer_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Password changed successfully. Please login again.",
   });
 });
 
 // ... rest of controllers remain similar
-const forgotPasswordController = asyncHandler(async (req, res, next) => {
+const forgotPasswordController = asyncHandler(async (req, res) => {
   const { email } = req.body;
   const result = await HirerAuthService.sendForgotPasswordEmail(email);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
-const resetPasswordController = asyncHandler(async (req, res, next) => {
+const resetPasswordController = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { password } = req.body;
   const result = await HirerAuthService.resetPassword(token, password);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
-const getProfileController = asyncHandler(async (req, res, next) => {
+const getProfileController = asyncHandler(async (req, res) => {
   const hirerObj = req.hirer.toObject();
   delete hirerObj.password;
   delete hirerObj.magicToken;
@@ -161,17 +165,17 @@ const getProfileController = asyncHandler(async (req, res, next) => {
   delete hirerObj.resetToken;
   delete hirerObj.resetTokenExpiry;
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Profile fetched successfully",
     data: { hirer: hirerObj },
   });
 });
 
-const updateProfileController = asyncHandler(async (req, res, next) => {
+const updateProfileController = asyncHandler(async (req, res) => {
   const hirer = await HirerAuthService.updateProfile(req.hirer._id, req.body);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Profile updated successfully",
     data: { hirer },
