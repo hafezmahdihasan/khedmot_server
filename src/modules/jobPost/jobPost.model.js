@@ -21,33 +21,15 @@ const reportSchema = new mongoose.Schema({
 const jobPostSchema = new mongoose.Schema(
   {
     madrashaName: {
-      en: {
-        type: String,
-        required: [true, "Madrasha name in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Madrasha name in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Madrasha name is required"],
     },
     location: {
-      area: {
-        en: { type: String, default: "" },
-        bn: { type: String, default: "" },
-      },
-      thana: {
-        en: { type: String, default: "" },
-        bn: { type: String, default: "" },
-      },
+      area: { type: String, default: "" },
+      thana: { type: String, default: "" },
       district: {
-        en: {
-          type: String,
-          required: [true, "District in English is required"],
-        },
-        bn: {
-          type: String,
-          required: [true, "District in Bengali is required"],
-        },
+        type: String,
+        required: [true, "District is required"],
       },
     },
     salary: {
@@ -55,24 +37,12 @@ const jobPostSchema = new mongoose.Schema(
       required: [true, "Salary is required"],
     },
     positionWanted: {
-      en: {
-        type: String,
-        required: [true, "Position wanted in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Position wanted in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Position wanted is required"],
     },
     educationRequired: {
-      en: {
-        type: String,
-        required: [true, "Education required in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Education required in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Education required is required"],
     },
     contactPhone: {
       type: String,
