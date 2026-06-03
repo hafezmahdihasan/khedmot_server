@@ -1,0 +1,115 @@
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import hpp from "hpp";
+import compression from "compression";
+import cookieParser from "cookie-parser";
+import morgan from "morgan";
+import timeout from "connect-timeout";
+import { notFound, errorHandler } from "./middlewares/errorHandler.js";
+import { generalLimiter } from "./middlewares/rateLimiter.js";
+
+// Import all module routes
+import adminAuthRoutes from "./modules/adminAuth/adminAuth.routes.js";
+import adminManagementRoutes from "./modules/adminManagement/adminManagement.routes.js";
+import hirerAuthRoutes from "./modules/hirerAuth/hirerAuth.routes.js";
+import { hirerProfileRouter } from "./modules/hirerAuth/hirerAuth.routes.js";
+import teacherAuthRoutes from "./modules/teacherAuth/teacherAuth.routes.js";
+import {
+  teacherProfileRouter,
+  teacherBrowseRouter,
+} from "./modules/teacherAuth/teacherAuth.routes.js";
+import userManagementRoutes from "./modules/userManagement/userManagement.routes.js";
+import {
+  jobPostPublicRouter,
+  jobPostAdminRouter,
+  hirerJobRouter,
+} from "./modules/jobPost/jobPost.routes.js";
+import {
+  noticePublicRouter,
+  noticeAdminRouter,
+  noticeCategoryAdminRouter,
+} from "./modules/notice/notice.routes.js";
+import {
+  successStoryPublicRouter,
+  successStoryAdminRouter,
+} from "./modules/successStory/successStory.routes.js";
+import {
+  contactPublicRouter,
+  contactAdminRouter,
+} from "./modules/contact/contact.routes.js";
+import {
+  analyticsPublicRouter,
+  analyticsAdminRouter,
+} from "./modules/analytics/analytics.routes.js";
+
+const app = express();
+
+// Security middleware
+app.use(helmet());
+app.use(
+  cors({
+    origin: [process.env.CLIENT_URL, process.env.DASHBOARD_URL],
+    credentials: true,
+  }),
+);
+app.use(hpp());
+app.use(compression());
+
+// Body parsing
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+// Logging
+app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
+
+// Timeout
+app.use(timeout("30s"));
+
+// Rate limiting
+app.use(generalLimiter);
+
+// Health Check
+app.get("/api/v1/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// API Routes
+app.use("/api/v1/admin/auth", adminAuthRoutes);
+app.use("/api/v1/admin/admins", adminManagementRoutes);
+app.use("/api/v1/admin/users", userManagementRoutes);
+app.use("/api/v1/admin/jobs", jobPostAdminRouter);
+app.use("/api/v1/admin/notices", noticeAdminRouter);
+app.use("/api/v1/admin/notices/categories", noticeCategoryAdminRouter);
+app.use("/api/v1/admin/stories", successStoryAdminRouter);
+app.use("/api/v1/admin/contact", contactAdminRouter);
+app.use("/api/v1/admin/analytics", analyticsAdminRouter);
+
+app.use("/api/v1/hirer/auth", hirerAuthRoutes);
+app.use("/api/v1/hirer", hirerProfileRouter);
+app.use("/api/v1/hirer", hirerJobRouter);
+
+app.use("/api/v1/teacher/auth", teacherAuthRoutes);
+app.use("/api/v1/teacher", teacherProfileRouter);
+
+app.use("/api/v1/teachers", teacherBrowseRouter);
+
+app.use("/api/v1/jobs", jobPostPublicRouter);
+app.use("/api/v1/notices", noticePublicRouter);
+app.use("/api/v1/stories", successStoryPublicRouter);
+app.use("/api/v1/contact", contactPublicRouter);
+app.use("/api/v1/analytics", analyticsPublicRouter);
+
+// 404 handler
+app.use(notFound);
+
+// Global error handler
+app.use(errorHandler);
+
+export default app;
