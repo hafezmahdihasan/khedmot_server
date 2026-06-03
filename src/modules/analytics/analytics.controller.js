@@ -22,7 +22,7 @@ const trackVisitorController = asyncHandler(async (req, res) => {
     secure: process.env.NODE_ENV === "production",
   });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Visitor tracked successfully",
     data: { isNew: true, visitorId: result.visitorId },
@@ -42,7 +42,7 @@ const trackPageViewController = asyncHandler(async (req, res) => {
 
   await AnalyticsService.trackPageView(visitorId, page, req);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Page view tracked successfully",
   });
@@ -53,7 +53,7 @@ const getVisitorStatsController = asyncHandler(async (req, res) => {
 
   const stats = await AnalyticsService.getVisitorStats({ timeframe, groupBy });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Visitor stats fetched successfully",
     data: stats,
@@ -65,7 +65,7 @@ const getPageViewStatsController = asyncHandler(async (req, res) => {
 
   const stats = await AnalyticsService.getPageViewStats({ timeframe });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Page view stats fetched successfully",
     data: stats,
@@ -75,7 +75,7 @@ const getPageViewStatsController = asyncHandler(async (req, res) => {
 const getDailyJobStatsController = asyncHandler(async (req, res) => {
   const stats = await AnalyticsService.getDailyJobStats();
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Job stats fetched successfully",
     data: stats,
@@ -85,7 +85,7 @@ const getDailyJobStatsController = asyncHandler(async (req, res) => {
 const getDailyTeacherStatsController = asyncHandler(async (req, res) => {
   const stats = await AnalyticsService.getDailyTeacherStats();
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Teacher stats fetched successfully",
     data: stats,
