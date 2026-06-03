@@ -1,4 +1,4 @@
-// src/modules/adminAuth/adminAuth.controller.js
+/* eslint-disable no-unused-vars */
 import { StatusCodes } from "http-status-codes";
 import asyncHandler from "../../utils/asyncHandler.js";
 import AdminAuthService from "./adminAuth.service.js";
@@ -24,7 +24,7 @@ const loginController = asyncHandler(async (req, res, next) => {
   setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
 
   // Return access token in response body for frontend to store in memory
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Login successful",
     data: {
@@ -73,7 +73,7 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
 
     // Return new access token in response
-    res.status(StatusCodes.OK).json({
+    return res.status(StatusCodes.OK).json({
       success: true,
       message: "Token refreshed successfully",
       data: {
@@ -124,13 +124,13 @@ const magicLoginController = asyncHandler(async (req, res, next) => {
     });
   }
 
-  res.redirect(redirectUrl);
+  return res.redirect(redirectUrl);
 });
 
 const logoutController = asyncHandler(async (req, res, next) => {
   clearAllTokenCookies(res, ["admin_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Logged out successfully",
   });
@@ -148,7 +148,7 @@ const changePasswordController = asyncHandler(async (req, res, next) => {
   // Force re-login after password change
   clearAllTokenCookies(res, ["admin_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Password changed successfully. Please login again.",
   });
@@ -158,14 +158,18 @@ const changePasswordController = asyncHandler(async (req, res, next) => {
 const forgotPasswordController = asyncHandler(async (req, res, next) => {
   const { email } = req.body;
   const result = await AdminAuthService.sendForgotPasswordEmail(email);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
 const resetPasswordController = asyncHandler(async (req, res, next) => {
   const { token } = req.params;
   const { password } = req.body;
   const result = await AdminAuthService.resetPassword(token, password);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
 export {
