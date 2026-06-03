@@ -1,36 +1,26 @@
 import { z } from "zod";
 
 const createNoticeCategorySchema = z.object({
-  nameEn: z.string().min(2, "Category name in English is required"),
-  nameBn: z.string().min(2, "Category name in Bengali is required"),
+  name: z.string().min(2, "Category name is required"),
 });
 
 const updateNoticeCategorySchema = z.object({
-  nameEn: z.string().min(2).optional(),
-  nameBn: z.string().min(2).optional(),
+  name: z.string().min(2).optional(),
 });
 
 const createNoticeSchema = z.object({
-  titleEn: z.string().min(2, "Title in English is required"),
-  titleBn: z.string().min(2, "Title in Bengali is required"),
+  title: z.string().min(2, "Title is required"),
   categoryId: z.string().min(1, "Category is required"),
   tags: z.array(z.string()).optional(),
-  contentEn: z
-    .string()
-    .min(10, "Content in English must be at least 10 characters"),
-  contentBn: z
-    .string()
-    .min(10, "Content in Bengali must be at least 10 characters"),
+  content: z.string().min(10, "Content must be at least 10 characters"),
   isPublished: z.boolean().optional(),
 });
 
 const updateNoticeSchema = z.object({
-  titleEn: z.string().min(2).optional(),
-  titleBn: z.string().min(2).optional(),
+  title: z.string().min(2).optional(),
   categoryId: z.string().optional(),
   tags: z.array(z.string()).optional(),
-  contentEn: z.string().min(10).optional(),
-  contentBn: z.string().min(10).optional(),
+  content: z.string().min(10).optional(),
   isPublished: z.boolean().optional(),
 });
 
