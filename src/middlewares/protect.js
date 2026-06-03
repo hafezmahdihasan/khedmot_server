@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // src/middlewares/protect.js
 import jwt from "jsonwebtoken";
 import { StatusCodes } from "http-status-codes";
@@ -6,10 +7,6 @@ import asyncHandler from "../utils/asyncHandler.js";
 import Admin from "../modules/adminAuth/admin.model.js";
 import Hirer from "../modules/hirerAuth/hirer.model.js";
 import Teacher from "../modules/teacherAuth/teacher.model.js";
-import {
-  verifyAdminRefreshToken,
-  verifyUserRefreshToken,
-} from "../utils/generateToken.js";
 
 // Get access token from Authorization header only
 const getAccessToken = (req) => {
