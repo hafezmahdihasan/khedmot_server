@@ -1,4 +1,3 @@
-// src/utils/ipGeoLookup.js
 import axios from "axios";
 
 const getGeoFromIp = async (ip) => {

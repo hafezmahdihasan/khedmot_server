@@ -1,4 +1,3 @@
-// src/utils/verifyRecaptcha.js
 import axios from "axios";
 
 const verifyRecaptcha = async (token) => {
