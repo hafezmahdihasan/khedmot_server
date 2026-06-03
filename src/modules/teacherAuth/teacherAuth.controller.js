@@ -1,4 +1,3 @@
-// src/modules/teacherAuth/teacherAuth.controller.js
 import { StatusCodes } from "http-status-codes";
 import asyncHandler from "../../utils/asyncHandler.js";
 import TeacherAuthService from "./teacherAuth.service.js";
@@ -14,18 +13,18 @@ import Teacher from "./teacher.model.js";
 import AppError from "../../utils/AppError.js";
 import getPaginateOptions from "../../utils/paginateOptions.js";
 
-const registerController = asyncHandler(async (req, res, next) => {
+const registerController = asyncHandler(async (req, res) => {
   const teacher = await TeacherAuthService.register(req.body);
 
   // Don't set tokens on registration - teacher needs admin approval first
-  res.status(StatusCodes.CREATED).json({
+  return res.status(StatusCodes.CREATED).json({
     success: true,
     message: "Registration successful. Your account is pending admin approval.",
     data: { teacher },
   });
 });
 
-const loginController = asyncHandler(async (req, res, next) => {
+const loginController = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
   const teacher = await TeacherAuthService.login(email, password);
@@ -41,7 +40,7 @@ const loginController = asyncHandler(async (req, res, next) => {
   delete teacherObj.resetToken;
   delete teacherObj.resetTokenExpiry;
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Login successful",
     data: {
@@ -89,7 +88,7 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     delete teacherObj.resetToken;
     delete teacherObj.resetTokenExpiry;
 
-    res.status(StatusCodes.OK).json({
+    return res.status(StatusCodes.OK).json({
       success: true,
       message: "Token refreshed successfully",
       data: {
@@ -101,26 +100,25 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     clearAllTokenCookies(res, ["teacher_refresh_token"]);
     return next(
       new AppError(
-        "Invalid or expired refresh token",
+        error.message || "Invalid or expired refresh token",
         StatusCodes.UNAUTHORIZED,
       ),
     );
   }
 });
 
-const logoutController = asyncHandler(async (req, res, next) => {
+const logoutController = asyncHandler(async (req, res) => {
   clearAllTokenCookies(res, ["teacher_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Logged out successfully",
   });
 });
 
-const changePasswordController = asyncHandler(async (req, res, next) => {
+const changePasswordController = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
-
-  const result = await TeacherAuthService.changePassword(
+  await TeacherAuthService.changePassword(
     req.teacher._id,
     currentPassword,
     newPassword,
@@ -128,27 +126,31 @@ const changePasswordController = asyncHandler(async (req, res, next) => {
 
   clearAllTokenCookies(res, ["teacher_refresh_token"]);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Password changed successfully. Please login again.",
   });
 });
 
 // ... rest of the controllers remain the same
-const forgotPasswordController = asyncHandler(async (req, res, next) => {
+const forgotPasswordController = asyncHandler(async (req, res) => {
   const { email } = req.body;
   const result = await TeacherAuthService.sendForgotPasswordEmail(email);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
-const resetPasswordController = asyncHandler(async (req, res, next) => {
+const resetPasswordController = asyncHandler(async (req, res) => {
   const { token } = req.params;
   const { password } = req.body;
   const result = await TeacherAuthService.resetPassword(token, password);
-  res.status(StatusCodes.OK).json({ success: true, message: result.message });
+  return res
+    .status(StatusCodes.OK)
+    .json({ success: true, message: result.message });
 });
 
-const getProfileController = asyncHandler(async (req, res, next) => {
+const getProfileController = asyncHandler(async (req, res) => {
   const teacherObj = req.teacher.toObject();
   delete teacherObj.password;
   delete teacherObj.magicToken;
@@ -156,80 +158,80 @@ const getProfileController = asyncHandler(async (req, res, next) => {
   delete teacherObj.resetToken;
   delete teacherObj.resetTokenExpiry;
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Profile fetched successfully",
     data: { teacher: teacherObj },
   });
 });
 
-const updateProfileController = asyncHandler(async (req, res, next) => {
+const updateProfileController = asyncHandler(async (req, res) => {
   const teacher = await TeacherAuthService.updateProfile(
     req.teacher._id,
     req.body,
   );
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Profile updated successfully",
     data: { teacher },
   });
 });
 
-const getFavouritesController = asyncHandler(async (req, res, next) => {
+const getFavouritesController = asyncHandler(async (req, res) => {
   const favourites = await TeacherAuthService.getFavourites(req.teacher._id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Favourites fetched successfully",
     data: { favourites },
   });
 });
 
-const addFavouriteController = asyncHandler(async (req, res, next) => {
+const addFavouriteController = asyncHandler(async (req, res) => {
   const { jobId } = req.params;
   const favourites = await TeacherAuthService.addFavourite(
     req.teacher._id,
     jobId,
   );
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Job added to favourites",
     data: { favourites },
   });
 });
 
-const removeFavouriteController = asyncHandler(async (req, res, next) => {
+const removeFavouriteController = asyncHandler(async (req, res) => {
   const { jobId } = req.params;
   const favourites = await TeacherAuthService.removeFavourite(
     req.teacher._id,
     jobId,
   );
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Job removed from favourites",
     data: { favourites },
   });
 });
 
-const getPublicTeachersController = asyncHandler(async (req, res, next) => {
+const getPublicTeachersController = asyncHandler(async (req, res) => {
   const { page, limit } = getPaginateOptions(req.query);
   const teachers = await TeacherAuthService.getPublicTeachers({ page, limit });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Teachers fetched successfully",
     data: teachers,
   });
 });
 
-const getPublicTeacherController = asyncHandler(async (req, res, next) => {
+const getPublicTeacherController = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const teacher = await TeacherAuthService.getPublicTeacher(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Teacher fetched successfully",
     data: { teacher },
