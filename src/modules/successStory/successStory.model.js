@@ -10,54 +10,24 @@ const successStorySchema = new mongoose.Schema(
       unique: true,
     },
     userName: {
-      en: {
-        type: String,
-        required: [true, "User name in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "User name in Bengali is required"],
-      },
+      type: String,
+      required: [true, "User name is required"],
     },
     currentPosition: {
-      en: {
-        type: String,
-        required: [true, "Current position in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Current position in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Current position is required"],
     },
     jobTitle: {
-      en: {
-        type: String,
-        required: [true, "Job title in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Job title in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Job title is required"],
     },
     jobLocation: {
-      en: {
-        type: String,
-        required: [true, "Job location in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Job location in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Job location is required"],
     },
     message: {
-      en: {
-        type: String,
-        required: [true, "Message in English is required"],
-      },
-      bn: {
-        type: String,
-        required: [true, "Message in Bengali is required"],
-      },
+      type: String,
+      required: [true, "Message is required"],
     },
     image: {
       url: { type: String, default: null },
