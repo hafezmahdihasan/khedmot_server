@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
 
     # IMPORTANT: attach the job to the GitHub Environment
-    environment: production
+    environment: Configure
 
     steps:
       - uses: actions/checkout@v4
