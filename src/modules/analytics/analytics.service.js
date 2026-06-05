@@ -1,5 +1,5 @@
- import { v4 as uuidv4 } from "uuid";
-import UAParser from "ua-parser-js";
+import { v4 as uuidv4 } from "uuid";
+import { UAParser } from "ua-parser-js";
 import dayjs from "dayjs";
 import Visitor from "./visitor.model.js";
 import PageView from "./pageView.model.js";

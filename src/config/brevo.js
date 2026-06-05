@@ -1,14 +1,10 @@
-import { ApiClient, TransactionalEmailsApi } from "@getbrevo/brevo";
+import { BrevoClient } from "@getbrevo/brevo";
 
-const client = ApiClient.instance;
-const apiKey = client.authentications["api-key"];
-apiKey.apiKey = process.env.BREVO_API_KEY;
-
-const transactionalEmailsApi = new TransactionalEmailsApi();
+const brevo = new BrevoClient({ apiKey: process.env.BREVO_API_KEY });
 
 const senderConfig = {
   email: process.env.BREVO_SENDER_EMAIL,
   name: process.env.BREVO_SENDER_NAME,
 };
 
-export { transactionalEmailsApi, senderConfig };
+export { brevo, senderConfig };

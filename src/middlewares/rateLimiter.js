@@ -1,6 +1,6 @@
 import rateLimit from "express-rate-limit";
 import RedisStore from "rate-limit-redis";
-import { redis as redisClient } from "../config/redis.js";
+import redisClient from "../config/redis.js";
 
 const createLimiter = (options) => {
   return rateLimit({
