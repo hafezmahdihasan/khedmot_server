@@ -1,14 +1,19 @@
 # .github/workflows/deploy-production.yml
+
 name: Deploy to Production
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+
+    # IMPORTANT: attach the job to the GitHub Environment
+    environment: production
 
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +24,8 @@ jobs:
 
       - run: npm ci
 
-      - run: node scripts/create-env.js
+      - name: Create .env
+        run: node scripts/create-env.js
         env:
           MONGO_URI: ${{ secrets.GH_MONGO_URI }}
           REDIS_URL: ${{ secrets.GH_REDIS_URL }}
@@ -34,6 +40,10 @@ jobs:
           RECAPTCHA_SECRET_KEY: ${{ secrets.GH_RECAPTCHA_SECRET_KEY }}
           SUPER_ADMIN_PASSWORD: ${{ secrets.GH_SUPER_ADMIN_PASSWORD }}
 
-      - run: node scripts/seedSuperAdmin.js
+      - name: Seed Super Admin
+        env:
+          MONGO_URI: ${{ secrets.GH_MONGO_URI }}
+          SUPER_ADMIN_PASSWORD: ${{ secrets.GH_SUPER_ADMIN_PASSWORD }}
+        run: node scripts/seedSuperAdmin.js
 
       - run: echo "Deploy complete"
