@@ -55,8 +55,6 @@ const adminSchema = new mongoose.Schema(
   },
 );
 
-adminSchema.index({ email: 1 }, { unique: true });
-
 adminSchema.plugin(mongoosePaginate);
 
 const Admin = mongoose.model("Admin", adminSchema);

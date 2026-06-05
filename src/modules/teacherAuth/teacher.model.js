@@ -147,10 +147,6 @@ teacherSchema.virtual("isSubscriptionActive").get(function () {
   return dayjs().isBefore(dayjs(this.subscriptionEnd));
 });
 
-teacherSchema.index({ email: 1 }, { unique: true });
-teacherSchema.index({ phone: 1 });
-teacherSchema.index({ "mobileWallet.trxId": 1 });
-
 teacherSchema.plugin(mongoosePaginate);
 
 const Teacher = mongoose.model("Teacher", teacherSchema);

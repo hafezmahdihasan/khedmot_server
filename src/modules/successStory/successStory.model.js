@@ -53,7 +53,6 @@ const successStorySchema = new mongoose.Schema(
   },
 );
 
-successStorySchema.index({ user: 1 }, { unique: true });
 successStorySchema.index({ status: 1 });
 
 successStorySchema.plugin(mongoosePaginate);

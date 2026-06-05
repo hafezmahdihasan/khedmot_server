@@ -60,8 +60,6 @@ const hirerSchema = new mongoose.Schema(
   },
 );
 
-hirerSchema.index({ email: 1 }, { unique: true });
-
 hirerSchema.plugin(mongoosePaginate);
 
 const Hirer = mongoose.model("Hirer", hirerSchema);

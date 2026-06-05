@@ -25,7 +25,7 @@ const visitorSchema = new mongoose.Schema(
     userAgent: {
       type: String,
     },
-    isNew: {
+    isFirstVisit: {
       type: Boolean,
       default: true,
     },
@@ -35,7 +35,6 @@ const visitorSchema = new mongoose.Schema(
   },
 );
 
-visitorSchema.index({ visitorId: 1 }, { unique: true });
 visitorSchema.index({ country: 1 });
 visitorSchema.index({ city: 1 });
 visitorSchema.index({ createdAt: 1 });

@@ -60,7 +60,6 @@ noticeSchema.pre("save", async function (next) {
   next();
 });
 
-noticeSchema.index({ slug: 1 }, { unique: true });
 noticeSchema.index({ category: 1 });
 
 noticeSchema.plugin(mongoosePaginate);
