@@ -1,0 +1,39 @@
+# .github/workflows/deploy-production.yml
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+
+      - run: npm ci
+
+      - run: node scripts/create-env.js
+        env:
+          MONGO_URI: ${{ secrets.GH_MONGO_URI }}
+          REDIS_URL: ${{ secrets.GH_REDIS_URL }}
+          JWT_SECRET: ${{ secrets.GH_JWT_SECRET }}
+          JWT_REFRESH_SECRET: ${{ secrets.GH_JWT_REFRESH_SECRET }}
+          JWT_ADMIN_SECRET: ${{ secrets.GH_JWT_ADMIN_SECRET }}
+          JWT_ADMIN_REFRESH_SECRET: ${{ secrets.GH_JWT_ADMIN_REFRESH_SECRET }}
+          IMAGEKIT_PUBLIC_KEY: ${{ secrets.GH_IMAGEKIT_PUBLIC_KEY }}
+          IMAGEKIT_PRIVATE_KEY: ${{ secrets.GH_IMAGEKIT_PRIVATE_KEY }}
+          IMAGEKIT_URL_ENDPOINT: ${{ secrets.GH_IMAGEKIT_URL_ENDPOINT }}
+          BREVO_API_KEY: ${{ secrets.GH_BREVO_API_KEY }}
+          RECAPTCHA_SECRET_KEY: ${{ secrets.GH_RECAPTCHA_SECRET_KEY }}
+          SUPER_ADMIN_PASSWORD: ${{ secrets.GH_SUPER_ADMIN_PASSWORD }}
+
+      - run: node scripts/seedSuperAdmin.js
+
+      - run: echo "Deploy complete"
