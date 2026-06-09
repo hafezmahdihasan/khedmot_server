@@ -29,7 +29,7 @@ const getRefreshToken = (req, cookieName) => {
 
 const protectAdmin = asyncHandler(async (req, res, next) => {
   const accessToken = getAccessToken(req);
-
+  console.log("ProtectAdmin middleware, access token:", accessToken);
   // If no access token, check if refresh token exists to return appropriate error
   if (!accessToken) {
     const refreshToken = getRefreshToken(req, "admin_refresh_token");
@@ -52,12 +52,6 @@ const protectAdmin = asyncHandler(async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(accessToken, process.env.JWT_ADMIN_SECRET);
-
-    if (decoded.type !== "access") {
-      return next(
-        new AppError("Invalid access token", StatusCodes.UNAUTHORIZED),
-      );
-    }
 
     const admin = await Admin.findById(decoded.id).select("-password");
 

@@ -24,7 +24,7 @@ import {
 
 const router = Router();
 
-router.post("/login", authLimiter, validate(loginSchema), loginController);
+router.post("/login", validate(loginSchema), loginController);
 router.post(
   "/forgot-password",
   forgotPasswordLimiter,

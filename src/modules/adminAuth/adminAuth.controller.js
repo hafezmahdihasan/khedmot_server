@@ -70,8 +70,10 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     const tokens = generateAdminToken({ id: admin._id });
 
     // Set new refresh token in cookie
-    setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
-
+    const shouldRefreshToken = decoded.exp * 1000 < Date.now(); // You can add logic to determine if a new refresh token should be issued
+    if (shouldRefreshToken) {
+      setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
+    }
     // Return new access token in response
     return res.status(StatusCodes.OK).json({
       success: true,
