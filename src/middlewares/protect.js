@@ -29,7 +29,6 @@ const getRefreshToken = (req, cookieName) => {
 
 const protectAdmin = asyncHandler(async (req, res, next) => {
   const accessToken = getAccessToken(req);
-  console.log("ProtectAdmin middleware, access token:", accessToken);
   // If no access token, check if refresh token exists to return appropriate error
   if (!accessToken) {
     const refreshToken = getRefreshToken(req, "admin_refresh_token");
