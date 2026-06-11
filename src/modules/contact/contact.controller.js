@@ -9,7 +9,7 @@ const submitContactController = asyncHandler(async (req, res) => {
 
   const contactMessage = await ContactService.submitContact(req.body, ip);
 
-  res.status(StatusCodes.CREATED).json({
+  return res.status(StatusCodes.CREATED).json({
     success: true,
     message: "Message sent successfully",
     data: { contact: contactMessage },
@@ -17,15 +17,23 @@ const submitContactController = asyncHandler(async (req, res) => {
 });
 
 const getMessagesController = asyncHandler(async (req, res) => {
-  const { page, limit } = getPaginateOptions(req.query);
+  try {
+    const { page, limit } = getPaginateOptions(req.query);
 
-  const messages = await ContactService.getMessages({ page, limit });
+    const messages = await ContactService.getMessages({ page, limit });
 
-  res.status(StatusCodes.OK).json({
-    success: true,
-    message: "Messages fetched successfully",
-    data: messages,
-  });
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Messages fetched successfully",
+      data: messages,
+    });
+  } catch (error) {
+    console.error("Error fetching messages:", error);
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Failed to fetch messages",
+    });
+  }
 });
 
 const deleteMessageController = asyncHandler(async (req, res) => {
@@ -33,7 +41,7 @@ const deleteMessageController = asyncHandler(async (req, res) => {
 
   const result = await ContactService.deleteMessage(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -44,7 +52,7 @@ const bulkDeleteMessagesController = asyncHandler(async (req, res) => {
 
   const result = await ContactService.bulkDeleteMessages(ids);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
