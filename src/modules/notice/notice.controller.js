@@ -10,7 +10,7 @@ const createCategoryController = asyncHandler(async (req, res) => {
 
   const category = await NoticeService.createCategory(name, req.admin._id);
 
-  res.status(StatusCodes.CREATED).json({
+  return res.status(StatusCodes.CREATED).json({
     success: true,
     message: "Category created successfully",
     data: { category },
@@ -20,7 +20,7 @@ const createCategoryController = asyncHandler(async (req, res) => {
 const listCategoriesController = asyncHandler(async (req, res) => {
   const categories = await NoticeService.listCategories();
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Categories fetched successfully",
     data: { categories },
@@ -32,7 +32,7 @@ const updateCategoryController = asyncHandler(async (req, res) => {
 
   const category = await NoticeService.updateCategory(id, req.body);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Category updated successfully",
     data: { category },
@@ -44,7 +44,7 @@ const deleteCategoryController = asyncHandler(async (req, res) => {
 
   const result = await NoticeService.deleteCategory(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -52,19 +52,27 @@ const deleteCategoryController = asyncHandler(async (req, res) => {
 
 // Notice controllers
 const createNoticeController = asyncHandler(async (req, res) => {
-  const imageFile = req.file;
+  try {
+    const imageFile = req.file;
 
-  const notice = await NoticeService.createNotice(
-    req.body,
-    req.admin._id,
-    imageFile,
-  );
+    const notice = await NoticeService.createNotice(
+      req.body,
+      req.admin._id,
+      imageFile,
+    );
 
-  res.status(StatusCodes.CREATED).json({
-    success: true,
-    message: "Notice created successfully",
-    data: { notice },
-  });
+    return res.status(StatusCodes.CREATED).json({
+      success: true,
+      message: "Notice created successfully",
+      data: { notice },
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Failed to create notice",
+    });
+  }
 });
 
 const getNoticesController = asyncHandler(async (req, res) => {
@@ -79,7 +87,7 @@ const getNoticesController = asyncHandler(async (req, res) => {
     limit,
   });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Notices fetched successfully",
     data: notices,
@@ -91,7 +99,17 @@ const getNoticeBySlugController = asyncHandler(async (req, res) => {
 
   const notice = await NoticeService.getNoticeBySlug(slug);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
+    success: true,
+    message: "Notice fetched successfully",
+    data: { notice },
+  });
+});
+const getNoticeByIdController = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const notice = await NoticeService.getNoticeById(id);
+
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Notice fetched successfully",
     data: { notice },
@@ -104,7 +122,7 @@ const updateNoticeController = asyncHandler(async (req, res) => {
 
   const notice = await NoticeService.updateNotice(id, req.body, imageFile);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Notice updated successfully",
     data: { notice },
@@ -116,7 +134,7 @@ const deleteNoticeController = asyncHandler(async (req, res) => {
 
   const result = await NoticeService.deleteNotice(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -133,7 +151,7 @@ const listAdminNoticesController = asyncHandler(async (req, res) => {
     category,
   });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Notices fetched successfully",
     data: notices,
@@ -151,4 +169,5 @@ export {
   updateNoticeController,
   deleteNoticeController,
   listAdminNoticesController,
+  getNoticeByIdController,
 };

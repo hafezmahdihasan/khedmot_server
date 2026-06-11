@@ -23,9 +23,9 @@ const noticeCategorySchema = new mongoose.Schema(
   },
 );
 
-noticeCategorySchema.pre("save", async function (next) {
-  if (this.isNew || this.isModified("name.en")) {
-    let baseSlug = slugify(this.name.en, { lower: true, strict: true });
+noticeCategorySchema.pre("save", async function () {
+  if (this.isNew || this.isModified("name")) {
+    let baseSlug = slugify(this.name, { lower: true, strict: true });
     let slug = baseSlug;
 
     const existingCategory = await NoticeCategory.findOne({
@@ -38,7 +38,7 @@ noticeCategorySchema.pre("save", async function (next) {
 
     this.slug = slug;
   }
-  next();
+  return;
 });
 
 const NoticeCategory = mongoose.model("NoticeCategory", noticeCategorySchema);

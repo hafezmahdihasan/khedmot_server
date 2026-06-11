@@ -151,6 +151,15 @@ class NoticeService {
     return notice;
   }
 
+  static async getNoticeById(id) {
+    const notice = await Notice.findById(id).populate("category", "name slug");
+
+    if (!notice) {
+      throw new AppError("Notice not found", StatusCodes.NOT_FOUND);
+    }
+
+    return notice;
+  }
   static async updateNotice(id, data, imageFile) {
     const notice = await Notice.findById(id);
 

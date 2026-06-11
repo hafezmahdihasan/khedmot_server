@@ -42,9 +42,9 @@ const noticeSchema = new mongoose.Schema(
   },
 );
 
-noticeSchema.pre("save", async function (next) {
+noticeSchema.pre("save", async function () {
   if (this.isNew || this.isModified("title")) {
-    let baseSlug = slugify(this.title.en, { lower: true, strict: true });
+    let baseSlug = slugify(this.title, { lower: true, strict: true });
     let slug = baseSlug;
 
     const existingNotice = await Notice.findOne({
@@ -57,7 +57,7 @@ noticeSchema.pre("save", async function (next) {
 
     this.slug = slug;
   }
-  next();
+  return;
 });
 
 noticeSchema.index({ category: 1 });

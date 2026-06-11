@@ -21,6 +21,7 @@ import {
   updateNoticeController,
   deleteNoticeController,
   listAdminNoticesController,
+  getNoticeByIdController,
 } from "./notice.controller.js";
 
 const publicRouter = Router();
@@ -61,6 +62,14 @@ adminRouter.get(
   authorizeAdmin("Super_Admin", "Admin", "Moderator"),
   listAdminNoticesController,
 );
+
+adminRouter.get(
+  "/:id",
+  protectAdmin,
+  authorizeAdmin("Super_Admin", "Admin", "Moderator"),
+  getNoticeByIdController,
+);
+
 adminRouter.post(
   "/",
   protectAdmin,

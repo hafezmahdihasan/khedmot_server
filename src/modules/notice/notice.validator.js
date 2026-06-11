@@ -13,7 +13,7 @@ const createNoticeSchema = z.object({
   categoryId: z.string().min(1, "Category is required"),
   tags: z.array(z.string()).optional(),
   content: z.string().min(10, "Content must be at least 10 characters"),
-  isPublished: z.boolean().optional(),
+  isPublished: z.any().optional(),
 });
 
 const updateNoticeSchema = z.object({
@@ -21,7 +21,7 @@ const updateNoticeSchema = z.object({
   categoryId: z.string().optional(),
   tags: z.array(z.string()).optional(),
   content: z.string().min(10).optional(),
-  isPublished: z.boolean().optional(),
+  isPublished: z.any().optional(),
 });
 
 const searchNoticeSchema = z.object({
