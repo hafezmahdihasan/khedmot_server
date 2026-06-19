@@ -140,7 +140,7 @@ const getMySingleJobController = asyncHandler(async (req, res) => {
     );
   }
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Job fetched successfully",
     data: { job },
@@ -148,21 +148,26 @@ const getMySingleJobController = asyncHandler(async (req, res) => {
 });
 
 const updateJobController = asyncHandler(async (req, res) => {
-  const { id } = req.params;
-  const imageFile = req.file;
+  try {
+    const { id } = req.params;
+    const imageFile = req.file;
 
-  const job = await JobPostService.updateJob(
-    id,
-    req.hirer._id,
-    req.body,
-    imageFile,
-  );
+    const job = await JobPostService.updateJob(
+      id,
+      req.hirer._id,
+      req.body,
+      imageFile,
+    );
 
-  return res.status(StatusCodes.OK).json({
-    success: true,
-    message: "Job updated successfully",
-    data: { job },
-  });
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Job updated successfully",
+      data: { job },
+    });
+  } catch (error) {
+    console.log(error);
+    throw new AppError(error.message, StatusCodes.INTERNAL_SERVER_ERROR);
+  }
 });
 
 const deleteJobController = asyncHandler(async (req, res) => {

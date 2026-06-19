@@ -106,10 +106,10 @@ class JobPostService {
     if (data.thana !== undefined)
       job.location.thana = this.sanitizeString(data.thana || "");
     if (data.salary) job.salary = this.sanitizeString(data.salary);
-    if (data.positionWantedEn)
+    if (data.positionWanted)
       job.positionWanted = this.sanitizeString(data.positionWanted);
     if (data.educationRequired)
-      job.educationRequired.bn = this.sanitizeString(data.educationRequired);
+      job.educationRequired = this.sanitizeString(data.educationRequired);
     if (data.contactPhone)
       job.contactPhone = this.sanitizeString(data.contactPhone);
     if (data.teacherGender) job.teacherGender = data.teacherGender;

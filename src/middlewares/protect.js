@@ -88,7 +88,7 @@ const protectAdmin = asyncHandler(async (req, res, next) => {
 
 const protectHirer = asyncHandler(async (req, res, next) => {
   const accessToken = getAccessToken(req);
-  console.log(accessToken);
+
   if (!accessToken) {
     const refreshToken = getRefreshToken(req, "hirer_refresh_token");
     if (refreshToken) {
