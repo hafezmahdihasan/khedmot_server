@@ -1,4 +1,3 @@
-// src/modules/jobPost/jobPost.routes.js
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import {
@@ -19,6 +18,8 @@ import {
   createJobController,
   getPublicJobsController,
   getPublicJobController,
+  getMyJobsController,
+  getMySingleJobController,
   updateJobController,
   deleteJobController,
   reportJobController,
@@ -39,15 +40,17 @@ publicRouter.get("/", optionalTeacher, getPublicJobsController);
 publicRouter.get("/:id", optionalTeacher, getPublicJobController);
 
 // Hirer routes (for managing own jobs)
-hirerJobRouter.get("/me/jobs", protectHirer, getPublicJobsController);
+hirerJobRouter.get("/me", protectHirer, getMyJobsController);
+hirerJobRouter.get("/me/:id", protectHirer, getMySingleJobController);
 hirerJobRouter.post(
   "/",
   protectHirer,
-  verifyRecaptchaMiddleware,
   upload.single("image"),
   validate(createJobSchema),
+  verifyRecaptchaMiddleware,
   createJobController,
 );
+
 hirerJobRouter.put(
   "/:id",
   protectHirer,
@@ -55,6 +58,7 @@ hirerJobRouter.put(
   validate(updateJobSchema),
   updateJobController,
 );
+
 hirerJobRouter.delete("/:id", protectHirer, deleteJobController);
 
 // Report route

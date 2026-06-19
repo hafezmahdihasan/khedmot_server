@@ -1,10 +1,9 @@
-// src/modules/teacherAuth/teacherAuth.routes.js
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { protectTeacher } from "../../middlewares/protect.js";
 import { protectHirer } from "../../middlewares/protect.js";
 import {
-  authLimiter,
+  // authLimiter,
   forgotPasswordLimiter,
 } from "../../middlewares/rateLimiter.js";
 import { verifyRecaptchaMiddleware } from "../../middlewares/recaptcha.js";
@@ -38,14 +37,14 @@ const router = Router();
 // Public routes
 router.post(
   "/register",
-  authLimiter,
+  // authLimiter,
   validate(registerSchema),
   verifyRecaptchaMiddleware,
   registerController,
 );
 router.post(
   "/login",
-  authLimiter,
+  // authLimiter,
   validate(loginSchema),
   verifyRecaptchaMiddleware,
   loginController,

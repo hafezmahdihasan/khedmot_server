@@ -93,7 +93,7 @@ app.use("/api/v1/admin/analytics", analyticsAdminRouter);
 
 app.use("/api/v1/hirer/auth", hirerAuthRoutes);
 app.use("/api/v1/hirer", hirerProfileRouter);
-app.use("/api/v1/hirer", hirerJobRouter);
+app.use("/api/v1/hirer/jobs", hirerJobRouter);
 
 app.use("/api/v1/teacher/auth", teacherAuthRoutes);
 app.use("/api/v1/teacher", teacherProfileRouter);

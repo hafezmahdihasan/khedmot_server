@@ -18,9 +18,9 @@ const adminRouter = Router();
 // Public route
 publicRouter.post(
   "/",
-  contactLimiter,
-  verifyRecaptchaMiddleware,
+  // contactLimiter,
   validate(createContactSchema),
+  verifyRecaptchaMiddleware,
   submitContactController,
 );
 

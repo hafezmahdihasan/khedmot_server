@@ -10,7 +10,10 @@ const createJobSchema = z.object({
   educationRequired: z.string().min(2, "Education required is required"),
   contactPhone: z.string().min(8, "Contact phone is required"),
   teacherGender: z.enum(["male", "female", "any"]),
-  hiringCount: z.number().int().min(1, "Hiring count must be at least 1"),
+  hiringCount: z.coerce
+    .number()
+    .int()
+    .min(1, "Hiring count must be at least 1"),
   recaptchaToken: z.string().min(1, "reCAPTCHA token is required"),
 });
 
@@ -24,7 +27,7 @@ const updateJobSchema = z.object({
   educationRequired: z.string().min(2).optional(),
   contactPhone: z.string().min(8).optional(),
   teacherGender: z.enum(["male", "female", "any"]).optional(),
-  hiringCount: z.number().int().min(1).optional(),
+  hiringCount: z.coerce.number().int().min(1).optional(),
 });
 
 const reportJobSchema = z.object({

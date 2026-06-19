@@ -1,9 +1,10 @@
-// src/modules/jobPost/jobPost.controller.js
+import JobPost from "./jobPost.model.js";
 import { StatusCodes } from "http-status-codes";
 import dayjs from "dayjs";
 import asyncHandler from "../../utils/asyncHandler.js";
 import JobPostService from "./jobPost.service.js";
 import getPaginateOptions from "../../utils/paginateOptions.js";
+import AppError from "../../utils/AppError.js";
 
 const shapeJobForResponse = (job, teacher) => {
   const isSubscribed =
@@ -92,6 +93,57 @@ const getPublicJobController = asyncHandler(async (req, res) => {
     success: true,
     message: "Job fetched successfully",
     data: { job: shapedJob },
+  });
+});
+
+const getMyJobsController = asyncHandler(async (req, res) => {
+  const { page, limit } = getPaginateOptions(req.query);
+  const hirerId = req.hirer._id;
+
+  const options = {
+    page,
+    limit,
+    sort: { createdAt: -1 },
+  };
+
+  const jobs = await JobPost.paginate(
+    { postedBy: hirerId, isDeleted: false },
+    options,
+  );
+
+  return res.status(StatusCodes.OK).json({
+    success: true,
+    message: "My jobs fetched successfully",
+    data: {
+      docs: jobs.docs,
+      totalDocs: jobs.totalDocs,
+      totalPages: jobs.totalPages,
+      page: jobs.page,
+    },
+  });
+});
+
+const getMySingleJobController = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const hirerId = req.hirer._id;
+
+  const job = await JobPost.findOne({
+    _id: id,
+    postedBy: hirerId,
+    isDeleted: false,
+  });
+
+  if (!job) {
+    throw new AppError(
+      "Job not found or not authorized",
+      StatusCodes.NOT_FOUND,
+    );
+  }
+
+  res.status(StatusCodes.OK).json({
+    success: true,
+    message: "Job fetched successfully",
+    data: { job },
   });
 });
 
@@ -221,4 +273,6 @@ export {
   rejectJobController,
   expireJobController,
   hardDeleteJobController,
+  getMyJobsController,
+  getMySingleJobController,
 };
