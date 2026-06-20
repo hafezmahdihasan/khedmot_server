@@ -13,7 +13,7 @@ const verifyRecaptchaMiddleware = asyncHandler(async (req, res, next) => {
   }
 
   const result = await verifyRecaptcha(recaptchaToken);
-
+  console.log(result);
   if (!result.success || result.score < 0.5) {
     return next(
       new AppError("reCAPTCHA verification failed", StatusCodes.BAD_REQUEST),

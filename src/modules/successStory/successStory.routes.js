@@ -1,4 +1,3 @@
-// src/modules/successStory/successStory.routes.js
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { protectTeacher, protectAdmin } from "../../middlewares/protect.js";
@@ -31,9 +30,9 @@ publicRouter.get("/:id", getPublicStoryController);
 publicRouter.post(
   "/",
   protectTeacher,
-  verifyRecaptchaMiddleware,
   upload.single("image"),
   validate(createStorySchema),
+  verifyRecaptchaMiddleware,
   createStoryController,
 );
 publicRouter.put(
