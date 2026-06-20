@@ -114,7 +114,6 @@ class SuccessStoryService {
       };
     }
 
-    story.status = "pending"; // Reset status on update
     await story.save();
 
     await cacheDelPattern("stories:*");
