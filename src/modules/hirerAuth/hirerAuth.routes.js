@@ -46,7 +46,7 @@ router.post(
 );
 router.post(
   "/forgot-password",
-  forgotPasswordLimiter,
+  // forgotPasswordLimiter,
   validate(forgotPasswordSchema),
   forgotPasswordController,
 );

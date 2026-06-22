@@ -14,6 +14,7 @@ class JobPostService {
   static async createJob(data, hirerId, imageFile) {
     const sanitizedData = {
       madrashaName: this.sanitizeString(data.madrashaName),
+      jobDetails: this.sanitizeString(data.jobDetails),
       location: {
         area: this.sanitizeString(data.area || ""),
         thana: this.sanitizeString(data.thana || ""),
@@ -115,6 +116,7 @@ class JobPostService {
     if (data.teacherGender) job.teacherGender = data.teacherGender;
     if (data.hiringCount) job.hiringCount = data.hiringCount;
 
+    if (data.jobDetails) job.jobDetails= this.sanitizeString(data.jobDetails);
     if (imageFile) {
       if (job.image && job.image.fileId) {
         await deleteFromImageKit(job.image.fileId);

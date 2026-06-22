@@ -9,6 +9,7 @@ const createJobSchema = z.object({
   positionWanted: z.string().min(2, "Position wanted is required"),
   educationRequired: z.string().min(2, "Education required is required"),
   contactPhone: z.string().min(8, "Contact phone is required"),
+  jobDetails: z.string().min(50, "Job Details is required"),
   teacherGender: z.enum(["male", "female", "any"]),
   hiringCount: z.coerce
     .number()
@@ -26,6 +27,7 @@ const updateJobSchema = z.object({
   positionWanted: z.string().min(2).optional(),
   educationRequired: z.string().min(2).optional(),
   contactPhone: z.string().min(8).optional(),
+  jobDetails: z.string().min(50, "Job Details is required").optional(),
   teacherGender: z.enum(["male", "female", "any"]).optional(),
   hiringCount: z.coerce.number().int().min(1).optional(),
 });

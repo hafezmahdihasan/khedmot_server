@@ -62,6 +62,10 @@ const jobPostSchema = new mongoose.Schema(
       url: { type: String, default: null },
       fileId: { type: String, default: null },
     },
+    jobDetails: {
+      type: String,
+      required: [true, "Job Details is required"],
+    },
     postedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Hirer",
