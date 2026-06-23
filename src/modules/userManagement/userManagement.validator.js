@@ -8,7 +8,11 @@ const acceptTeacherSchema = z.object({
 });
 
 const updateSubscriptionSchema = z.object({
-  addDays: z.enum(["10", "20", "30", "40", "50", "60"]).transform(Number),
+  addDays: z.coerce
+    .number()
+    .refine((val) => [10, 20, 30, 40, 50, 60].includes(val), {
+      message: "addDays must be one of: 10, 20, 30, 40, 50, 60",
+    }),
 });
 
 const searchTeacherSchema = z.object({

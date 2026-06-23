@@ -9,7 +9,7 @@ const listHirersController = asyncHandler(async (req, res) => {
 
   const hirers = await UserManagementService.listHirers({ page, limit });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Hirers fetched successfully",
     data: hirers,
@@ -21,7 +21,7 @@ const getHirerController = asyncHandler(async (req, res) => {
 
   const hirer = await UserManagementService.getHirer(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Hirer fetched successfully",
     data: { hirer },
@@ -33,7 +33,7 @@ const deleteHirerController = asyncHandler(async (req, res) => {
 
   const result = await UserManagementService.deleteHirer(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -49,7 +49,7 @@ const listTeachersController = asyncHandler(async (req, res) => {
     status,
   });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Teachers fetched successfully",
     data: teachers,
@@ -61,7 +61,7 @@ const getTeacherController = asyncHandler(async (req, res) => {
 
   const teacher = await UserManagementService.getTeacher(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Teacher fetched successfully",
     data: { teacher },
@@ -78,7 +78,7 @@ const acceptTeacherController = asyncHandler(async (req, res) => {
     req.admin._id,
   );
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
     data: { subscriptionEnd: result.subscriptionEnd },
@@ -95,7 +95,7 @@ const updateSubscriptionController = asyncHandler(async (req, res) => {
     req.admin._id,
   );
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
     data: { subscriptionEnd: result.subscriptionEnd },
@@ -107,7 +107,7 @@ const deleteTeacherController = asyncHandler(async (req, res) => {
 
   const result = await UserManagementService.deleteTeacher(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -118,7 +118,7 @@ const searchTeachersController = asyncHandler(async (req, res) => {
 
   const teachers = await UserManagementService.searchTeachers(q);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Search results fetched successfully",
     data: { teachers },
