@@ -116,10 +116,12 @@ class JobPostService {
     if (data.teacherGender) job.teacherGender = data.teacherGender;
     if (data.hiringCount) job.hiringCount = data.hiringCount;
 
-    if (data.jobDetails) job.jobDetails= this.sanitizeString(data.jobDetails);
+    if (data.jobDetails) job.jobDetails = this.sanitizeString(data.jobDetails);
     if (imageFile) {
       if (job.image && job.image.fileId) {
-        await deleteFromImageKit(job.image.fileId);
+        if (job.image.fileId !== "6a39848b5c7cd75eb8f1f9c1") {
+          await deleteFromImageKit(job.image.fileId);
+        }
       }
       const uploadResult = await uploadToImageKit({
         buffer: imageFile.buffer,
@@ -155,7 +157,9 @@ class JobPostService {
     job.isDeleted = true;
 
     if (job.image && job.image.fileId) {
-      await deleteFromImageKit(job.image.fileId);
+      if (job.image.fileId !== "6a39848b5c7cd75eb8f1f9c1") {
+        await deleteFromImageKit(job.image.fileId);
+      }
     }
 
     await job.save();
@@ -278,7 +282,9 @@ class JobPostService {
     }
 
     if (job.image && job.image.fileId) {
-      await deleteFromImageKit(job.image.fileId);
+      if (job.image.fileId !== "6a39848b5c7cd75eb8f1f9c1") {
+        await deleteFromImageKit(job.image.fileId);
+      }
     }
 
     await JobPost.findByIdAndDelete(id);
