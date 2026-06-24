@@ -1,7 +1,7 @@
 const setCookie = (res, name, value, options = {}) => {
   const cookieOptions = {
     httpOnly: true,
-    sameSite: "none",
+    sameSite: "strict",
     secure: true,
     path: "/",
     ...options,
@@ -18,7 +18,7 @@ const setRefreshTokenCookie = (res, name, token) => {
 const clearRefreshTokenCookie = (res, name) => {
   res.clearCookie(name, {
     httpOnly: true,
-    sameSite: "none",
+    sameSite: "strict",
     secure: true,
     path: "/",
   });
