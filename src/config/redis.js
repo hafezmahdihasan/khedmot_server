@@ -1,15 +1,13 @@
 import Redis from "ioredis";
 import chalk from "chalk";
 
-const redis = new Redis(process.env.REDIS_URL);
+let redis;
 
-redis.on("connect", () => {
-  console.log(chalk.cyan("Redis connected"));
-});
+if (!global.redisClient) {
+  global.redisClient = new Redis(process.env.REDIS_URL);
+}
 
-redis.on("error", (err) => {
-  console.error(chalk.red(`Redis connection error: ${err.message}`));
-});
+redis = global.redisClient;
 
 const cacheGet = async (key) => {
   try {

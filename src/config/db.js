@@ -1,14 +1,27 @@
 import mongoose from "mongoose";
 import chalk from "chalk";
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(chalk.green(`MongoDB connected: ${conn.connection.host}`));
-  } catch (error) {
-    console.error(chalk.red(`MongoDB connection error: ${error.message}`));
-    process.exit(1);
-  }
-};
+let cached = global.mongoose;
 
-export { connectDB };
+if (!cached) {
+  cached = global.mongoose = {
+    conn: null,
+    promise: null,
+  };
+}
+
+export const connectDB = async () => {
+  if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(process.env.MONGO_URI);
+  }
+
+  cached.conn = await cached.promise;
+
+  console.log(chalk.green(`MongoDB connected: ${cached.conn.connection.host}`));
+
+  return cached.conn;
+};
