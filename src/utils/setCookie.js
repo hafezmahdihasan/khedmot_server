@@ -2,7 +2,7 @@ const setCookie = (res, name, value, options = {}) => {
   const cookieOptions = {
     httpOnly: true,
     sameSite: "none",
-    secure: true,
+    secure: false,
     path: "/",
     ...options,
   };
@@ -19,7 +19,7 @@ const clearRefreshTokenCookie = (res, name) => {
   res.clearCookie(name, {
     httpOnly: true,
     sameSite: "none",
-    secure: true,
+    secure: false,
     path: "/",
   });
 };
