@@ -1,4 +1,3 @@
-// src/modules/userManagement/userManagement.routes.js
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { protectAdmin } from "../../middlewares/protect.js";

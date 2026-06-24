@@ -1,4 +1,3 @@
-// src/modules/adminAuth/adminAuth.routes.js
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { protectAdmin } from "../../middlewares/protect.js";
@@ -24,7 +23,7 @@ import {
 
 const router = Router();
 
-router.post("/login", validate(loginSchema), loginController);
+router.post("/login", authLimiter, validate(loginSchema), loginController);
 router.post(
   "/forgot-password",
   forgotPasswordLimiter,

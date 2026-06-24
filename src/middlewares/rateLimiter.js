@@ -6,6 +6,7 @@ const createLimiter = (options) => {
   return rateLimit({
     store: new RedisStore({
       sendCommand: (...args) => redisClient.call(...args),
+      prefix: options.prefix || "rl:", // Unique prefix per limiter
     }),
     standardHeaders: true,
     legacyHeaders: false,
@@ -14,16 +15,18 @@ const createLimiter = (options) => {
 };
 
 const authLimiter = createLimiter({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10,
+  prefix: "rl:auth:",
+  windowMs: 15 * 60 * 1000,
+  max: 20,
   message: {
     success: false,
-    message: "Too many requests, please try again later.",
+    message: "Too many auth requests, please try again later.",
   },
 });
 
 const forgotPasswordLimiter = createLimiter({
-  windowMs: 60 * 60 * 1000, // 60 minutes
+  prefix: "rl:forgot:",
+  windowMs: 60 * 60 * 1000,
   max: 5,
   message: {
     success: false,
@@ -32,7 +35,8 @@ const forgotPasswordLimiter = createLimiter({
 });
 
 const contactLimiter = createLimiter({
-  windowMs: 60 * 60 * 1000, // 60 minutes
+  prefix: "rl:contact:",
+  windowMs: 60 * 60 * 1000,
   max: 5,
   message: {
     success: false,
@@ -41,7 +45,8 @@ const contactLimiter = createLimiter({
 });
 
 const analyticsLimiter = createLimiter({
-  windowMs: 60 * 1000, // 1 minute
+  prefix: "rl:analytics:",
+  windowMs: 60 * 1000,
   max: 60,
   message: {
     success: false,
@@ -50,7 +55,8 @@ const analyticsLimiter = createLimiter({
 });
 
 const generalLimiter = createLimiter({
-  windowMs: 15 * 60 * 1000, // 15 minutes
+  prefix: "rl:general:",
+  windowMs: 15 * 60 * 1000,
   max: 2000,
   message: {
     success: false,
