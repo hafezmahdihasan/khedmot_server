@@ -49,7 +49,12 @@ const app = express();
 app.use(helmet());
 app.use(
   cors({
-    origin: [process.env.CLIENT_URL, process.env.DASHBOARD_URL],
+    origin: [
+      process.env.CLIENT_URL,
+      process.env.DASHBOARD_URL,
+      "http://localhost:5173",
+      "http://localhost:3000",
+    ],
     credentials: true,
   }),
 );

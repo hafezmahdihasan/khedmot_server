@@ -6,7 +6,8 @@
     "dev": "nodemon server.js",
     "start": "node server.js",
     "lint": "eslint src/ --fix",
-    "seed": "node scripts/seedSuperAdmin.js"
+    "seed": "node scripts/seedSuperAdmin.js",
+    "jobseed": "node scripts/bulkJobsAdd.js"
   },
   "dependencies": {
     "@getbrevo/brevo": "^5.0.4",
