@@ -1,10 +1,8 @@
 const setCookie = (res, name, value, options = {}) => {
-  const isProduction = process.env.NODE_ENV === "production";
-
   const cookieOptions = {
     httpOnly: true,
-    sameSite: isProduction ? "none" : "strict",
-    secure: isProduction, // Must be true when sameSite is 'none'
+    sameSite: "none",
+    secure: true,
     path: "/",
     ...options,
   };
@@ -18,12 +16,10 @@ const setRefreshTokenCookie = (res, name, token) => {
 };
 
 const clearRefreshTokenCookie = (res, name) => {
-  const isProduction = process.env.NODE_ENV === "production";
-
   res.clearCookie(name, {
     httpOnly: true,
-    sameSite: isProduction ? "none" : "strict",
-    secure: isProduction,
+    sameSite: "none",
+    secure: true,
     path: "/",
   });
 };
