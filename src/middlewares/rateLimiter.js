@@ -2,11 +2,11 @@ import rateLimit from "express-rate-limit";
 import RedisStore from "rate-limit-redis";
 import redisClient from "../config/redis.js";
 
-const createLimiter = (options) => {
+const createLimiter = (keyPrefix, options) => {
   return rateLimit({
     store: new RedisStore({
       sendCommand: (...args) => redisClient.call(...args),
-      prefix: options.prefix || "rl:", // Unique prefix per limiter
+      prefix: keyPrefix,
     }),
     standardHeaders: true,
     legacyHeaders: false,
@@ -14,8 +14,7 @@ const createLimiter = (options) => {
   });
 };
 
-const authLimiter = createLimiter({
-  prefix: "rl:auth:",
+const authLimiter = createLimiter("rl:auth:", {
   windowMs: 15 * 60 * 1000,
   max: 20,
   message: {
@@ -24,8 +23,7 @@ const authLimiter = createLimiter({
   },
 });
 
-const forgotPasswordLimiter = createLimiter({
-  prefix: "rl:forgot:",
+const forgotPasswordLimiter = createLimiter("rl:forgot:", {
   windowMs: 60 * 60 * 1000,
   max: 5,
   message: {
@@ -34,8 +32,7 @@ const forgotPasswordLimiter = createLimiter({
   },
 });
 
-const contactLimiter = createLimiter({
-  prefix: "rl:contact:",
+const contactLimiter = createLimiter("rl:contact:", {
   windowMs: 60 * 60 * 1000,
   max: 5,
   message: {
@@ -44,8 +41,7 @@ const contactLimiter = createLimiter({
   },
 });
 
-const analyticsLimiter = createLimiter({
-  prefix: "rl:analytics:",
+const analyticsLimiter = createLimiter("rl:analytics:", {
   windowMs: 60 * 1000,
   max: 60,
   message: {
@@ -54,8 +50,7 @@ const analyticsLimiter = createLimiter({
   },
 });
 
-const generalLimiter = createLimiter({
-  prefix: "rl:general:",
+const generalLimiter = createLimiter("rl:general:", {
   windowMs: 15 * 60 * 1000,
   max: 2000,
   message: {

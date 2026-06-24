@@ -2,6 +2,7 @@
 import http from "http";
 import app from "./src/app.js";
 import { connectDB } from "./src/config/db.js";
+import redis from "./src/config/redis.js";
 import chalk from "chalk";
 import "dotenv/config";
 
@@ -12,6 +13,11 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
+    console.log(chalk.green("✅ MongoDB connected"));
+
+    // Test Redis connection
+    const result = await redis.ping();
+    console.log(chalk.cyan("✅ Redis connected", result));
 
     server.listen(PORT, () => {
       console.log(
@@ -25,7 +31,7 @@ const startServer = async () => {
       console.log(chalk.yellow("Bismillahir Rahmanir Rahim"));
     });
   } catch (error) {
-    console.error(chalk.red("Failed to start server:"), error);
+    console.error(chalk.red("Failed to start server:"), error.message);
     process.exit(1);
   }
 };
