@@ -93,7 +93,7 @@ app.post("/test/cookie", (req, res) => {
 
   res.status(200).json({
     success: true,
-    status: "ok1",
+    status: "ok1 with path",
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });
@@ -105,7 +105,6 @@ app.post("/test/cookie2", (req, res) => {
     httpOnly: true,
     secure: true,
     maxAge: 10 * 60 * 1000,
-    path: "/",
     sameSite: "none",
     // domain:''
   });
@@ -124,7 +123,7 @@ app.post("/test/cookie3", (req, res) => {
 
   res.status(200).json({
     success: true,
-    status: "ok3",
+    status: "ok3 wth path",
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });
@@ -136,7 +135,6 @@ app.post("/test/cookie4", (req, res) => {
     httpOnly: true,
     secure: true,
     maxAge: 10 * 60 * 1000,
-    path: "/",
     sameSite: "none",
     // domain:''
   });
