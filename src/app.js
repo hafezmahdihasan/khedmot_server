@@ -1,5 +1,6 @@
 import express from "express";
 import helmet from "helmet";
+import crypto from "crypto";
 import cors from "cors";
 import hpp from "hpp";
 import compression from "compression";
@@ -42,6 +43,7 @@ import {
   analyticsPublicRouter,
   analyticsAdminRouter,
 } from "./modules/analytics/analytics.routes.js";
+import setCookie from "./utils/setCookie.js";
 
 const app = express();
 
@@ -85,6 +87,36 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
+app.post("/test/cookie", (req, res) => {
+  const cookie = crypto.randomBytes(16).toString("hex");
+  setCookie(res, "Test-cook-1", cookie, { maxAge: 10 * 60 * 1000 });
+
+  res.status(200).json({
+    success: true,
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.post("/test/cookie2", (req, res) => {
+  const cookie = crypto.randomBytes(16).toString("hex");
+  res.cookie("Test-Cokkie2", cookie, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 10 * 60 * 1000,
+    path: "/",
+    sameSite: "none",
+    // domain:''
+  });
+
+  res.status(200).json({
+    success: true,
+    status: "ok",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
 // API Routes
 app.use("/api/v1/admin/auth", adminAuthRoutes);
 app.use("/api/v1/admin/admins", adminManagementRoutes);
