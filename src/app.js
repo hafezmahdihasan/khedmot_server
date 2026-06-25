@@ -93,7 +93,7 @@ app.post("/test/cookie", (req, res) => {
 
   res.status(200).json({
     success: true,
-    status: "ok",
+    status: "ok1",
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });
@@ -112,11 +112,43 @@ app.post("/test/cookie2", (req, res) => {
 
   res.status(200).json({
     success: true,
-    status: "ok",
+    status: "ok2",
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });
 });
+
+app.post("/test/cookie3", (req, res) => {
+  const cookie = crypto.randomBytes(16).toString("hex");
+  setCookie(res, "Test-cook-3", cookie, { maxAge: 10 * 60 * 1000 });
+
+  res.status(200).json({
+    success: true,
+    status: "ok3",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+app.post("/test/cookie4", (req, res) => {
+  const cookie = crypto.randomBytes(16).toString("hex");
+  res.cookie("Test-Cokkie4", cookie, {
+    httpOnly: true,
+    secure: true,
+    maxAge: 10 * 60 * 1000,
+    path: "/",
+    sameSite: "none",
+    // domain:''
+  });
+
+  res.status(200).json({
+    success: true,
+    status: "ok4",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
+
 // API Routes
 app.use("/api/v1/admin/auth", adminAuthRoutes);
 app.use("/api/v1/admin/admins", adminManagementRoutes);
