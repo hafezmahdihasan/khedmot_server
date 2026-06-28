@@ -79,7 +79,10 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
 
     const tokens = generateTeacherToken({ id: teacher._id });
 
-    setRefreshTokenCookie(res, "teacher_refresh_token", tokens.refreshToken);
+    const shouldRefreshToken = decoded.exp * 1000 < Date.now(); // You can add logic to determine if a new refresh token should be issued
+    if (shouldRefreshToken) {
+      setRefreshTokenCookie(res, "teacher_refresh_token", tokens.refreshToken);
+    }
 
     const teacherObj = teacher.toObject();
     delete teacherObj.password;

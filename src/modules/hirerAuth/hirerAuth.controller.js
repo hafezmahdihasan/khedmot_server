@@ -84,8 +84,10 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
     }
 
     const tokens = generateHirerToken({ id: hirer._id });
-
-    setRefreshTokenCookie(res, "hirer_refresh_token", tokens.refreshToken);
+    const shouldRefreshToken = decoded.exp * 1000 < Date.now(); // You can add logic to determine if a new refresh token should be issued
+    if (shouldRefreshToken) {
+      setRefreshTokenCookie(res, "hirer_refresh_token", tokens.refreshToken);
+    }
 
     const hirerObj = hirer.toObject();
     delete hirerObj.password;
