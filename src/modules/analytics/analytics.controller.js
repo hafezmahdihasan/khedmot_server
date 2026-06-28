@@ -17,8 +17,8 @@ const trackVisitorController = asyncHandler(async (req, res) => {
   // Set visitor cookie (1 year, accessible to JS for pageview tracking)
   res.cookie("visitor_id", result.visitorId, {
     maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
-    httpOnly: false,
-    sameSite: "lax",
+    httpOnly: true,
+    sameSite: "none",
     secure: process.env.NODE_ENV === "production",
   });
 
