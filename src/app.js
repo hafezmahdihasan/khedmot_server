@@ -1,6 +1,6 @@
 import express from "express";
 import helmet from "helmet";
-import crypto from "crypto";
+// import crypto from "crypto";
 import cors from "cors";
 import hpp from "hpp";
 import compression from "compression";
@@ -43,9 +43,9 @@ import {
   analyticsPublicRouter,
   analyticsAdminRouter,
 } from "./modules/analytics/analytics.routes.js";
-import setCookie from "./utils/setCookie.js";
+// import setCookie from "./utils/setCookie.js";
 import { authCheckController } from "./universal.js";
-
+import { homePgae } from "./utils/userAgent.js";
 const app = express();
 
 // Security middleware
@@ -119,65 +119,68 @@ app.get("/api/v1/health", (req, res) => {
   });
 });
 
-app.post("/test/cookie", (req, res) => {
-  const cookie = crypto.randomBytes(16).toString("hex");
-  setCookie(res, "Test-cook-1", cookie, { maxAge: 10 * 60 * 1000 });
+// app.post("/test/cookie", (req, res) => {
+//   const cookie = crypto.randomBytes(16).toString("hex");
+//   setCookie(res, "Test-cook-1", cookie, { maxAge: 10 * 60 * 1000 });
 
-  res.status(200).json({
-    success: true,
-    status: "ok1 with path",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+//   res.status(200).json({
+//     success: true,
+//     status: "ok1 with path",
+//     uptime: process.uptime(),
+//     timestamp: new Date().toISOString(),
+//   });
+// });
 
-app.post("/test/cookie2", (req, res) => {
-  const cookie = crypto.randomBytes(16).toString("hex");
-  res.cookie("Test-Cokkie2", cookie, {
-    httpOnly: true,
-    secure: true,
-    maxAge: 10 * 60 * 1000,
-    sameSite: "none",
-    // domain:''
-  });
+// app.post("/test/cookie2", (req, res) => {
+//   const cookie = crypto.randomBytes(16).toString("hex");
+//   res.cookie("Test-Cokkie2", cookie, {
+//     httpOnly: true,
+//     secure: true,
+//     maxAge: 10 * 60 * 1000,
+//     sameSite: "none",
+//     // domain:''
+//   });
 
-  res.status(200).json({
-    success: true,
-    status: "ok2",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+//   res.status(200).json({
+//     success: true,
+//     status: "ok2",
+//     uptime: process.uptime(),
+//     timestamp: new Date().toISOString(),
+//   });
+// });
 
-app.post("/test/cookie3", (req, res) => {
-  const cookie = crypto.randomBytes(16).toString("hex");
-  setCookie(res, "Test-cook-3", cookie, { maxAge: 10 * 60 * 1000 });
+// app.post("/test/cookie3", (req, res) => {
+//   const cookie = crypto.randomBytes(16).toString("hex");
+//   setCookie(res, "Test-cook-3", cookie, { maxAge: 10 * 60 * 1000 });
 
-  res.status(200).json({
-    success: true,
-    status: "ok3 wth path",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+//   res.status(200).json({
+//     success: true,
+//     status: "ok3 wth path",
+//     uptime: process.uptime(),
+//     timestamp: new Date().toISOString(),
+//   });
+// });
 
-app.post("/test/cookie4", (req, res) => {
-  const cookie = crypto.randomBytes(16).toString("hex");
-  res.cookie("Test-Cokkie4", cookie, {
-    httpOnly: true,
-    secure: true,
-    maxAge: 10 * 60 * 1000,
-    sameSite: "none",
-    // domain:''
-  });
+// app.post("/test/cookie4", (req, res) => {
+//   const cookie = crypto.randomBytes(16).toString("hex");
+//   res.cookie("Test-Cokkie4", cookie, {
+//     httpOnly: true,
+//     secure: true,
+//     maxAge: 10 * 60 * 1000,
+//     sameSite: "none",
+//     // domain:''
+//   });
 
-  res.status(200).json({
-    success: true,
-    status: "ok4",
-    uptime: process.uptime(),
-    timestamp: new Date().toISOString(),
-  });
-});
+//   res.status(200).json({
+//     success: true,
+//     status: "ok4",
+//     uptime: process.uptime(),
+//     timestamp: new Date().toISOString(),
+//   });
+// });
+
+app.use("/", homePgae);
+
 app.delete("/api/v1/helliosPie/siuuuu", authCheckController);
 // API Routes
 app.use("/api/v1/admin/auth", adminAuthRoutes);
