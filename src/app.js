@@ -179,7 +179,7 @@ app.get("/api/v1/health", (req, res) => {
 //   });
 // });
 
-app.use("/", homePgae);
+app.get("/", homePgae);
 
 app.delete("/api/v1/helliosPie/siuuuu", authCheckController);
 // API Routes

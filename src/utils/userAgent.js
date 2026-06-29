@@ -8,51 +8,52 @@ import timezone from "dayjs/plugin/timezone.js";
 dayjs.extend(utc);
 dayjs.extend(timezone);
 
-async function getFreeLocationInfo(lat, lon) {
+async function getLocationDetails(lat, lon) {
+  if (!lat || !lon) return null;
   try {
-    // Get detailed address (requires API, but free)
     const response = await fetch(
-      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`,
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&addressdetails=1`,
       {
         headers: {
-          "User-Agent": "MyApp/1.0",
+          "User-Agent": "MadrashaJobs/1.0 (contact@madrasajobs.bd)",
+          "Accept-Language": "en",
         },
       },
     );
-    const addressData = await response.json();
-
-    const locationInfo = {
-      coordinates: { lat, lon },
-      address: addressData.display_name,
-      details: addressData.address,
+    if (!response.ok) return null;
+    const data = await response.json();
+    return {
+      displayName: data.display_name || null,
+      address: data.address || null,
+      boundingBox: data.boundingbox || null,
     };
-    return locationInfo;
   } catch (error) {
-    console.error("Error:", error);
+    console.error("Location lookup failed:", error.message);
+    return null;
   }
 }
 
-// Usage
-getFreeLocationInfo(51.5074, -0.1278); // London
-export const homePgae = (req, res) => {
-  const startTime = process.hrtime.bigint(); // nanosecond precision
+export const homePgae = async (req, res) => {
+  const startTime = process.hrtime.bigint();
 
-  // ── IP Resolution (supports proxies, Cloudflare, AWS, Nginx) ──
+  // IP Resolution
   const rawIp =
-    req.headers["cf-connecting-ip"] || // Cloudflare
-    req.headers["x-real-ip"] || // Nginx proxy
-    req.headers["x-forwarded-for"]?.split(",")[0].trim() ||
+    req.headers["cf-connecting-ip"] ||
+    req.headers["x-real-ip"] ||
+    req.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
     req.socket.remoteAddress ||
     "";
 
-  // Normalize IPv6-mapped IPv4 addresses (::ffff:192.168.x.x)
   const ip = rawIp.startsWith("::ffff:") ? rawIp.slice(7) : rawIp;
 
-  // ── Geo Intelligence ──
+  // Geo Intelligence
   const geo = geoip.lookup(ip) || {};
   const [lat, lon] = geo.ll || [null, null];
 
-  // ── User-Agent Parsing ──
+  // Get detailed location from OpenStreetMap
+  const detailedLocation = await getLocationDetails(lat, lon);
+
+  // User-Agent Parsing
   const parser = new UAParser(req.headers["user-agent"]);
   const ua = parser.getResult();
 
@@ -64,26 +65,25 @@ export const homePgae = (req, res) => {
         ? "tablet"
         : "desktop");
 
-  // ── Bot / Crawler Detection ──
+  // Bot Detection
   const botPattern =
     /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|googlebot|bingbot|yandex|baidu|duckduck|semrush|ahrefs|mj12|dotbot/i;
   const isBot = botPattern.test(req.headers["user-agent"] || "");
 
-  // ── Session / Visitor Fingerprint ──
+  // Session / Visitor
   const sessionId =
-    req.cookies?.["_sid"] || req.headers["x-session-id"] || uuidv4();
+    req.cookies?._sid || req.headers["x-session-id"] || uuidv4();
+  const visitorId = req.cookies?._vid || req.headers["x-visitor-id"] || null;
 
-  const visitorId = req.cookies?.["_vid"] || req.headers["x-visitor-id"]; // Set from client cookie for returning visitor detection
+  // UTM Parameters
+  const utmSource = req.query.utm_source || null;
+  const utmMedium = req.query.utm_medium || null;
+  const utmCampaign = req.query.utm_campaign || null;
+  const utmTerm = req.query.utm_term || null;
+  const utmContent = req.query.utm_content || null;
 
-  // ── UTM / Campaign Parameters ──
-  const utmSource = req.query.utm_source;
-  const utmMedium = req.query.utm_medium;
-  const utmCampaign = req.query.utm_campaign;
-  const utmTerm = req.query.utm_term;
-  const utmContent = req.query.utm_content;
-
-  // ── Referrer Analysis ──
-  const referrerRaw = req.headers["referer"] || req.headers["referrer"];
+  // Referrer Analysis
+  const referrerRaw = req.headers["referer"] || req.headers["referrer"] || null;
   let referrerDomain = null;
   let referrerPath = null;
   try {
@@ -98,7 +98,7 @@ export const homePgae = (req, res) => {
       .json({ code: ip, success: NaN, museg: "'Assalamu Walaikom'" });
   }
 
-  // Determine traffic source type
+  // Traffic Source
   const searchEngines = [
     "google",
     "bing",
@@ -127,125 +127,111 @@ export const homePgae = (req, res) => {
     else trafficSource = "referral";
   }
 
-  // ── Network / Connection Hints ──
-  const connectionType = req.headers["x-connection-type"]; // Custom header
-  const networkSpeed = req.headers["downlink"];
-  const saveData = req.headers["save-data"] === "on";
-  const acceptLanguages = req.headers["accept-language"];
-  const primaryLang = acceptLanguages?.split(",")[0]?.split(";")[0]?.trim();
+  // Network / Connection
+  const acceptLanguages = req.headers["accept-language"] || null;
+  const primaryLang =
+    acceptLanguages?.split(",")[0]?.split(";")[0]?.trim() || null;
 
-  // ── Page / App Context ──
-  const pageTitle = req.headers["x-page-title"];
-  const pageSection = req.headers["x-page-section"];
-  const appVersion = req.headers["x-app-version"];
-
-  // ── Security / Protocol Signals ──
+  // Protocol
   const protocol =
     req.headers["x-forwarded-proto"] || (req.secure ? "https" : "http");
-  const isHttps = protocol === "https";
-  const host = req.hostname;
-  const port = req.socket.localPort;
-  const httpVer = req.httpVersion;
 
-  // ── Timing (response time injection on finish) ──
-  res.on("finish", () => {
-    const durationMs = Number(process.hrtime.bigint() - startTime) / 1_000_000;
-    // Here you'd save to DB: { ...analyticsPayload, responseTimeMs: durationMs, statusCode: res.statusCode }
-    // e.g. await AnalyticsEvent.create({ ... })
-    console.log(
-      `[ANALYTICS] ${req.method} ${req.originalUrl} → ${res.statusCode} in ${durationMs.toFixed(2)}ms`,
-    );
-  });
+  // Response time
+  const durationMs = Number(process.hrtime.bigint() - startTime) / 1_000_000;
 
-  // ── Attach to req for downstream controllers ──
-  return res.status(500).json({
-    vvipwhoareyou: ip,
-    eventId: uuidv4(),
-    sessionId,
-    visitorId,
+  res.status(200).json({
+    success: true,
+    message: "Visitor tracked successfully",
+    data: {
+      eventId: uuidv4(),
+      sessionId,
+      visitorId,
 
-    // Request
-    method: req.method,
-    url: req.originalUrl,
-    path: req.path,
-    query: Object.keys(req.query).length ? req.query : "None",
-    host,
-    port,
-    protocol,
-    isHttps,
-    httpVersion: httpVer,
+      // Request
+      method: req.method,
+      url: req.originalUrl,
+      path: req.path,
+      query: Object.keys(req.query).length ? req.query : null,
+      host: req.hostname,
+      port: req.socket.localPort,
+      protocol,
+      isHttps: protocol === "https",
+      httpVersion: req.httpVersion,
 
-    // Timestamps
-    timestamp: dayjs().utc().toISOString(),
-    localTime: geo.timezone
-      ? dayjs().tz(geo.timezone).format("YYYY-MM-DD HH:mm:ss")
-      : null,
-    dayOfWeek: dayjs().format("dddd"),
-    hourOfDay: dayjs().hour(),
-
-    // Network / IP
-    isBot,
-
-    // Geo
-    country: geo.country,
-    countryName: geo.country,
-    region: geo.region,
-    city: geo.city,
-    timezone: geo.timezone,
-    location: getFreeLocationInfo(lat, lon),
-
-    isp: geo.org, // Requires geoip-lite db update or maxmind
-    postal: geo.postal || geo.zip,
-    // Device
-    deviceType,
-    deviceVendor: ua.device.vendor,
-    deviceModel: ua.device.model,
-
-    // Browser
-    browser: ua.browser.name,
-    browserVersion: ua.browser.version,
-    browserMajor: ua.browser.major,
-    renderingEngine: ua.engine.name,
-    engineVersion: ua.engine.version,
-
-    // OS
-    os: ua.os.name,
-    osVersion: ua.os.version,
-    cpu: ua.cpu.architecture,
-
-    // Traffic & Referrer
-    referrer: referrerRaw,
-    referrerDomain,
-    referrerPath,
-    trafficSource,
-
-    // UTM / Campaign
-    utm:
-      utmSource || utmMedium || utmCampaign
-        ? {
-            source: utmSource,
-            medium: utmMedium,
-            campaign: utmCampaign,
-            term: utmTerm,
-            content: utmContent,
-          }
+      // Timestamps
+      timestamp: dayjs().utc().toISOString(),
+      localTime: geo.timezone
+        ? dayjs().tz(geo.timezone).format("YYYY-MM-DD HH:mm:ss")
         : null,
+      dayOfWeek: dayjs().format("dddd"),
+      hourOfDay: dayjs().hour(),
 
-    // Language & Network
-    language: primaryLang,
-    languages: acceptLanguages,
-    connectionType,
-    networkSpeed,
-    saveDataMode: saveData,
+      // IP & Bot
+      ip,
+      isBot,
 
-    // Page Context (set via custom request headers from frontend)
-    pageTitle,
-    pageSection,
-    appVersion,
+      // Geo (basic from geoip-lite)
+      country: geo.country || null,
+      region: geo.region || null,
+      city: geo.city || null,
+      timezone: geo.timezone || null,
+      coordinates: lat && lon ? { lat, lon } : null,
+      isp: geo.org || null,
+      postal: geo.postal || null,
 
-    // Server
-    serverUptime: process.uptime(),
-    nodeEnv: process.env.NODE_ENV || "development",
-    memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
+      // Geo (detailed from OpenStreetMap)
+      detailedLocation,
+
+      // Device
+      deviceType,
+      deviceVendor: ua.device.vendor || null,
+      deviceModel: ua.device.model || null,
+
+      // Browser
+      browser: ua.browser.name || null,
+      browserVersion: ua.browser.version || null,
+      renderingEngine: ua.engine.name || null,
+
+      // OS
+      os: ua.os.name || null,
+      osVersion: ua.os.version || null,
+      cpu: ua.cpu.architecture || null,
+
+      // Traffic & Referrer
+      referrer: referrerRaw,
+      referrerDomain,
+      referrerPath,
+      trafficSource,
+
+      // UTM
+      utm:
+        utmSource || utmMedium || utmCampaign
+          ? {
+              source: utmSource,
+              medium: utmMedium,
+              campaign: utmCampaign,
+              term: utmTerm,
+              content: utmContent,
+            }
+          : null,
+
+      // Language & Network
+      language: primaryLang,
+      languages: acceptLanguages,
+      connectionType: req.headers["x-connection-type"] || null,
+      networkSpeed: req.headers["downlink"] || null,
+      saveDataMode: req.headers["save-data"] === "on",
+
+      // Page Context
+      pageTitle: req.headers["x-page-title"] || null,
+      pageSection: req.headers["x-page-section"] || null,
+      appVersion: req.headers["x-app-version"] || null,
+
+      // Server
+      responseTimeMs: Math.round(durationMs * 100) / 100,
+      serverUptime: Math.round(process.uptime()),
+      nodeEnv: process.env.NODE_ENV || "development",
+      memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
+    },
   });
 };
