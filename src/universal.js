@@ -4,9 +4,9 @@
 // New standalone controller + route for middleware auth checking
 // ─────────────────────────────────────────────────────────────────────────────
 
-import asyncHandler from "../../utils/asyncHandler.js";
-import { clearAllTokenCookies } from "../../utils/setCookie.js";
-import { verifyUserRefreshToken } from "../../utils/generateToken.js";
+import { clearAllTokenCookies } from "./utils/setCookie.js";
+import { verifyUserRefreshToken } from "./utils/generateToken.js";
+import asyncHandler from "./utils/asyncHandler.js";
 
 /**
  * GET /api/v1/auth-check
