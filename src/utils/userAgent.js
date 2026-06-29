@@ -46,18 +46,17 @@ export const homePgae = (req, res) => {
   const sessionId =
     req.cookies?.["_sid"] || req.headers["x-session-id"] || uuidv4();
 
-  const visitorId =
-    req.cookies?.["_vid"] || req.headers["x-visitor-id"] || null; // Set from client cookie for returning visitor detection
+  const visitorId = req.cookies?.["_vid"] || req.headers["x-visitor-id"]; // Set from client cookie for returning visitor detection
 
   // ── UTM / Campaign Parameters ──
-  const utmSource = req.query.utm_source || null;
-  const utmMedium = req.query.utm_medium || null;
-  const utmCampaign = req.query.utm_campaign || null;
-  const utmTerm = req.query.utm_term || null;
-  const utmContent = req.query.utm_content || null;
+  const utmSource = req.query.utm_source;
+  const utmMedium = req.query.utm_medium;
+  const utmCampaign = req.query.utm_campaign;
+  const utmTerm = req.query.utm_term;
+  const utmContent = req.query.utm_content;
 
   // ── Referrer Analysis ──
-  const referrerRaw = req.headers["referer"] || req.headers["referrer"] || null;
+  const referrerRaw = req.headers["referer"] || req.headers["referrer"];
   let referrerDomain = null;
   let referrerPath = null;
   try {
@@ -102,17 +101,16 @@ export const homePgae = (req, res) => {
   }
 
   // ── Network / Connection Hints ──
-  const connectionType = req.headers["x-connection-type"] || null; // Custom header
-  const networkSpeed = req.headers["downlink"] || null;
+  const connectionType = req.headers["x-connection-type"]; // Custom header
+  const networkSpeed = req.headers["downlink"];
   const saveData = req.headers["save-data"] === "on";
-  const acceptLanguages = req.headers["accept-language"] || null;
-  const primaryLang =
-    acceptLanguages?.split(",")[0]?.split(";")[0]?.trim() || null;
+  const acceptLanguages = req.headers["accept-language"];
+  const primaryLang = acceptLanguages?.split(",")[0]?.split(";")[0]?.trim();
 
   // ── Page / App Context ──
-  const pageTitle = req.headers["x-page-title"] || null;
-  const pageSection = req.headers["x-page-section"] || null;
-  const appVersion = req.headers["x-app-version"] || null;
+  const pageTitle = req.headers["x-page-title"];
+  const pageSection = req.headers["x-page-section"];
+  const appVersion = req.headers["x-app-version"];
 
   // ── Security / Protocol Signals ──
   const protocol =
@@ -159,35 +157,34 @@ export const homePgae = (req, res) => {
     hourOfDay: dayjs().hour(),
 
     // Network / IP
-    ip,
     isBot,
 
     // Geo
-    country: geo.country || null,
-    countryName: geo.country || null,
-    region: geo.region || null,
-    city: geo.city || null,
-    timezone: geo.timezone || null,
+    country: geo.country,
+    countryName: geo.country,
+    region: geo.region,
+    city: geo.city,
+    timezone: geo.timezone,
     latitude: lat,
     longitude: lon,
-    isp: geo.org || null, // Requires geoip-lite db update or maxmind
+    isp: geo.org, // Requires geoip-lite db update or maxmind
     postal: geo.postal || geo.zip,
     // Device
     deviceType,
-    deviceVendor: ua.device.vendor || null,
-    deviceModel: ua.device.model || null,
+    deviceVendor: ua.device.vendor,
+    deviceModel: ua.device.model,
 
     // Browser
-    browser: ua.browser.name || null,
-    browserVersion: ua.browser.version || null,
-    browserMajor: ua.browser.major || null,
-    renderingEngine: ua.engine.name || null,
-    engineVersion: ua.engine.version || null,
+    browser: ua.browser.name,
+    browserVersion: ua.browser.version,
+    browserMajor: ua.browser.major,
+    renderingEngine: ua.engine.name,
+    engineVersion: ua.engine.version,
 
     // OS
-    os: ua.os.name || null,
-    osVersion: ua.os.version || null,
-    cpu: ua.cpu.architecture || null,
+    os: ua.os.name,
+    osVersion: ua.os.version,
+    cpu: ua.cpu.architecture,
 
     // Traffic & Referrer
     referrer: referrerRaw,
