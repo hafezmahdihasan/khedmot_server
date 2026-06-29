@@ -30,7 +30,7 @@ const trackVisitorController = asyncHandler(async (req, res) => {
 });
 
 const trackPageViewController = asyncHandler(async (req, res) => {
-  const visitorId = req.cookies?.visitor_id || req.body.visitorId;
+  const visitorId = req.cookies?.visitor_id;
   const { page } = req.body;
 
   if (!visitorId) {
