@@ -39,14 +39,14 @@ router.post(
   "/register",
   authLimiter,
   validate(registerSchema),
-  // verifyRecaptchaMiddleware,
+  verifyRecaptchaMiddleware,
   registerController,
 );
 router.post(
   "/login",
   authLimiter,
   validate(loginSchema),
-  // verifyRecaptchaMiddleware,
+  verifyRecaptchaMiddleware,
   loginController,
 );
 router.post(
