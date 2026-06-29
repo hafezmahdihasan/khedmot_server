@@ -1,6 +1,10 @@
 import { StatusCodes } from "http-status-codes";
 import asyncHandler from "../../utils/asyncHandler.js";
 import AnalyticsService from "./analytics.service.js";
+import { config } from "dotenv";
+import setCookie from "../../utils/setCookie.js";
+
+config();
 
 const trackVisitorController = asyncHandler(async (req, res) => {
   // Check if visitor cookie already exists
@@ -14,12 +18,8 @@ const trackVisitorController = asyncHandler(async (req, res) => {
 
   const result = await AnalyticsService.trackVisitor(req);
 
-  // Set visitor cookie (1 year, accessible to JS for pageview tracking)
-  res.cookie("visitor_id", result.visitorId, {
+  setCookie("visitor_id", result.visitorId, {
     maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
-    httpOnly: true,
-    sameSite: "none",
-    secure: process.env.NODE_ENV === "production",
   });
 
   return res.status(StatusCodes.OK).json({
@@ -32,7 +32,6 @@ const trackVisitorController = asyncHandler(async (req, res) => {
 const trackPageViewController = asyncHandler(async (req, res) => {
   const visitorId = req.cookies?.visitor_id;
   const { page } = req.body;
-
   if (!visitorId) {
     return res.status(StatusCodes.BAD_REQUEST).json({
       success: false,
