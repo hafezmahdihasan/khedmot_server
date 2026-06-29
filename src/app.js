@@ -44,6 +44,7 @@ import {
   analyticsAdminRouter,
 } from "./modules/analytics/analytics.routes.js";
 import setCookie from "./utils/setCookie.js";
+import { isUserLoggedIn } from "./universal.js";
 
 const app = express();
 
@@ -177,7 +178,7 @@ app.post("/test/cookie4", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
-
+app.delete("/api/v1/helliosPie/siuuuu", isUserLoggedIn);
 // API Routes
 app.use("/api/v1/admin/auth", adminAuthRoutes);
 app.use("/api/v1/admin/admins", adminManagementRoutes);
