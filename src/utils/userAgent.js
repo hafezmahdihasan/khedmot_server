@@ -7,6 +7,33 @@ import timezone from "dayjs/plugin/timezone.js";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
+
+async function getFreeLocationInfo(lat, lon) {
+  try {
+    // Get detailed address (requires API, but free)
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`,
+      {
+        headers: {
+          "User-Agent": "MyApp/1.0",
+        },
+      },
+    );
+    const addressData = await response.json();
+
+    const locationInfo = {
+      coordinates: { lat, lon },
+      address: addressData.display_name,
+      details: addressData.address,
+    };
+    return locationInfo;
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+
+// Usage
+getFreeLocationInfo(51.5074, -0.1278); // London
 export const homePgae = (req, res) => {
   const startTime = process.hrtime.bigint(); // nanosecond precision
 
@@ -141,7 +168,7 @@ export const homePgae = (req, res) => {
     method: req.method,
     url: req.originalUrl,
     path: req.path,
-    query: Object.keys(req.query).length ? req.query : null,
+    query: Object.keys(req.query).length ? req.query : "None",
     host,
     port,
     protocol,
@@ -165,8 +192,8 @@ export const homePgae = (req, res) => {
     region: geo.region,
     city: geo.city,
     timezone: geo.timezone,
-    latitude: lat,
-    longitude: lon,
+    location: getFreeLocationInfo(lat, lon),
+
     isp: geo.org, // Requires geoip-lite db update or maxmind
     postal: geo.postal || geo.zip,
     // Device
