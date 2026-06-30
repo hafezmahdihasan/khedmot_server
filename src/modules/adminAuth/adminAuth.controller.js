@@ -102,15 +102,12 @@ const refreshTokenController = asyncHandler(async (req, res, next) => {
 const magicLoginController = asyncHandler(async (req, res, next) => {
   const { token } = req.params;
 
-  const admin = await AdminAuthService.verifyMagicToken(token);
+  try {
+    const admin = await AdminAuthService.verifyMagicToken(token);
 
-  const tokens = generateAdminToken({ id: admin._id });
+    const tokens = generateAdminToken({ id: admin._id });
 
-  setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
-
-  const redirectUrl = `${process.env.DASHBOARD_URL}?auth=success&token=${tokens.accessToken}`;
-
-  if (req.headers.accept && req.headers.accept.includes("application/json")) {
+    setRefreshTokenCookie(res, "admin_refresh_token", tokens.refreshToken);
     return res.status(StatusCodes.OK).json({
       success: true,
       message: "Magic login successful",
@@ -124,9 +121,12 @@ const magicLoginController = asyncHandler(async (req, res, next) => {
         },
       },
     });
+  } catch (error) {
+    return res.status(StatusCodes.UNAUTHORIZED).json({
+      success: false,
+      message: "Invalid or expired magic link",
+    });
   }
-
-  return res.redirect(redirectUrl);
 });
 
 const logoutController = asyncHandler(async (req, res, next) => {

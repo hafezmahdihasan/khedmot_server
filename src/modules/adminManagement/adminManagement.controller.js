@@ -13,7 +13,7 @@ const createAdminController = asyncHandler(async (req, res, ) => {
     createdBy: req.admin._id,
   });
 
-  res.status(StatusCodes.CREATED).json({
+  return res.status(StatusCodes.CREATED).json({
     success: true,
     message: "Admin created successfully",
     data: admin,
@@ -25,7 +25,7 @@ const listAdminsController = asyncHandler(async (req, res, ) => {
 
   const admins = await AdminManagementService.listAdmins({ page, limit });
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: "Admins fetched successfully",
     data: admins,
@@ -37,7 +37,7 @@ const deactivateAdminController = asyncHandler(async (req, res, ) => {
 
   const result = await AdminManagementService.deactivateAdmin(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
@@ -48,7 +48,7 @@ const deleteAdminController = asyncHandler(async (req, res, ) => {
 
   const result = await AdminManagementService.deleteAdmin(id);
 
-  res.status(StatusCodes.OK).json({
+  return res.status(StatusCodes.OK).json({
     success: true,
     message: result.message,
   });
