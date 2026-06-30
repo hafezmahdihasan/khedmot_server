@@ -77,8 +77,7 @@ class HirerAuthService {
       .add(parseInt(process.env.RESET_TOKEN_EXPIRES_MIN), "minute")
       .toDate();
     await hirer.save();
-
-    const resetLink = `${process.env.CLIENT_URL}/reset-password/${rawToken}`;
+    const resetLink = `${process.env.CLIENT_URL}/auth/reset-password/${rawToken}?type=hirer`;
     const { subject, html } = hirerPasswordResetEmail({
       name: hirer.name,
       resetLink,

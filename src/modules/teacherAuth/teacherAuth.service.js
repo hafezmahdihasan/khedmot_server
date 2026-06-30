@@ -90,8 +90,7 @@ class TeacherAuthService {
       .add(parseInt(process.env.RESET_TOKEN_EXPIRES_MIN), "minute")
       .toDate();
     await teacher.save();
-
-    const resetLink = `${process.env.CLIENT_URL}/reset-password/${rawToken}`;
+    const resetLink = `${process.env.CLIENT_URL}/auth/reset-password/${rawToken}?type=teacher`;
     const { subject, html } = teacherPasswordResetEmail({
       name: teacher.name,
       resetLink,

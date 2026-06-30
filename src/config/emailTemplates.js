@@ -1,7 +1,7 @@
 // src/config/emailTemplates.js
 
 const adminWelcomeEmail = ({ name, email, password, role, magicLink }) => {
-  const subject = `Welcome to MadrashaJobs.bd - Your ${role} Account`;
+  const subject = `Welcome to Daily Khidmat Center Online - Your ${role} Account`;
   const html = `
     <!DOCTYPE html>
     <html>
@@ -23,7 +23,7 @@ const adminWelcomeEmail = ({ name, email, password, role, magicLink }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Welcome to the Team!</p>
         </div>
         <div class="content">
@@ -42,7 +42,7 @@ const adminWelcomeEmail = ({ name, email, password, role, magicLink }) => {
           <p style="margin-top: 20px; color: #666;">Access the Admin Dashboard: <a href="${process.env.DASHBOARD_URL}" style="color: #00520A;">${process.env.DASHBOARD_URL}</a></p>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
@@ -53,7 +53,7 @@ const adminWelcomeEmail = ({ name, email, password, role, magicLink }) => {
 };
 
 const adminPasswordResetEmail = ({ name, resetLink }) => {
-  const subject = "Reset Your Admin Password - MadrashaJobs.bd";
+  const subject = "Reset Your Admin Password - Daily Khidmat Center Online";
   const html = `
     <!DOCTYPE html>
     <html>
@@ -72,7 +72,7 @@ const adminPasswordResetEmail = ({ name, resetLink }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Password Reset Request</p>
         </div>
         <div class="content">
@@ -86,7 +86,7 @@ const adminPasswordResetEmail = ({ name, resetLink }) => {
           </div>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
@@ -97,7 +97,7 @@ const adminPasswordResetEmail = ({ name, resetLink }) => {
 };
 
 const teacherPasswordResetEmail = ({ name, resetLink }) => {
-  const subject = "Reset Your Password - MadrashaJobs.bd";
+  const subject = "Reset Your Password - Daily Khidmat Center Online";
   const html = `
     <!DOCTYPE html>
     <html>
@@ -116,7 +116,7 @@ const teacherPasswordResetEmail = ({ name, resetLink }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Password Reset Request</p>
         </div>
         <div class="content">
@@ -130,7 +130,7 @@ const teacherPasswordResetEmail = ({ name, resetLink }) => {
           </div>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
@@ -141,7 +141,7 @@ const teacherPasswordResetEmail = ({ name, resetLink }) => {
 };
 
 const hirerPasswordResetEmail = ({ name, resetLink }) => {
-  const subject = "Reset Your Password - MadrashaJobs.bd";
+  const subject = "Reset Your Password - Daily Khidmat Center Online";
   const html = `
     <!DOCTYPE html>
     <html>
@@ -160,7 +160,7 @@ const hirerPasswordResetEmail = ({ name, resetLink }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Password Reset Request</p>
         </div>
         <div class="content">
@@ -174,7 +174,7 @@ const hirerPasswordResetEmail = ({ name, resetLink }) => {
           </div>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
@@ -192,7 +192,8 @@ const teacherAccountAcceptedEmail = ({ name, subscriptionEnd }) => {
         day: "numeric",
       })
     : "N/A";
-  const subject = "Your Account Has Been Approved - MadrashaJobs.bd";
+  const subject =
+    "Your Account Has Been Approved - Daily Khidmat Center Online";
   const html = `
     <!DOCTYPE html>
     <html>
@@ -211,12 +212,12 @@ const teacherAccountAcceptedEmail = ({ name, subscriptionEnd }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Account Approved!</p>
         </div>
         <div class="content">
           <h2>Mubarak, ${name}! 🎉</h2>
-          <p>Your teacher account has been approved by the admin. You can now access all premium features of MadrashaJobs.bd.</p>
+          <p>Your teacher account has been approved by the admin. You can now access all premium features of Daily Khidmat Center Online.</p>
           <div class="info-box">
             <h3 style="margin-top: 0; color: #00520A;">📅 Subscription Details</h3>
             <p style="font-size: 18px;"><strong>Valid Until:</strong> ${endDate}</p>
@@ -228,7 +229,7 @@ const teacherAccountAcceptedEmail = ({ name, subscriptionEnd }) => {
           <p style="margin-top: 20px; color: #666;">JazakAllahu Khairan for being part of our community!</p>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
@@ -239,7 +240,7 @@ const teacherAccountAcceptedEmail = ({ name, subscriptionEnd }) => {
 };
 
 const contactMessageNotification = ({ name, email, message, phone }) => {
-  const subject = `New Contact Message from ${name} - MadrashaJobs.bd`;
+  const subject = `New Contact Message from ${name} - Daily Khidmat Center Online`;
   const html = `
     <!DOCTYPE html>
     <html>
@@ -259,7 +260,7 @@ const contactMessageNotification = ({ name, email, message, phone }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>New Contact Message</p>
         </div>
         <div class="content">
@@ -274,7 +275,7 @@ const contactMessageNotification = ({ name, email, message, phone }) => {
           <p>Please respond to this inquiry at your earliest convenience.</p>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated notification.</p>
         </div>
       </div>
@@ -285,7 +286,7 @@ const contactMessageNotification = ({ name, email, message, phone }) => {
 };
 
 const magicLoginEmail = ({ name, magicLink }) => {
-  const subject = "Your Magic Login Link - MadrashaJobs.bd";
+  const subject = "Your Magic Login Link - Daily Khidmat Center Online";
   const html = `
     <!DOCTYPE html>
     <html>
@@ -304,7 +305,7 @@ const magicLoginEmail = ({ name, magicLink }) => {
     <body>
       <div class="container">
         <div class="header">
-          <h1>🕌 MadrashaJobs.bd</h1>
+          <h1>🕌 Daily Khidmat Center Online</h1>
           <p>Magic Login Link</p>
         </div>
         <div class="content">
@@ -318,7 +319,7 @@ const magicLoginEmail = ({ name, magicLink }) => {
           </div>
         </div>
         <div class="footer">
-          <p>© ${new Date().getFullYear()} MadrashaJobs.bd. All rights reserved.</p>
+          <p>© ${new Date().getFullYear()} Daily Khidmat Center Online. All rights reserved.</p>
           <p>This is an automated message, please do not reply.</p>
         </div>
       </div>
