@@ -14,7 +14,8 @@ const verifyRecaptcha = async (token) => {
     );
     return {
       success: response.data.success,
-      score: response.data.score || 0,
+      // v3 returns a score (0.0-1.0), v2 checkbox returns no score
+      score: response.data.score ?? undefined,
     };
   } catch (error) {
     console.error("reCAPTCHA verification error:", error.message);
