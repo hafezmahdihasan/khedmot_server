@@ -2,7 +2,10 @@ import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { protectAdmin } from "../../middlewares/protect.js";
 import { authorizeAdmin } from "../../middlewares/authorize.js";
-import { analyticsLimiter } from "../../middlewares/rateLimiter.js";
+import {
+  analyticsLimiter,
+  generalLimiter,
+} from "../../middlewares/rateLimiter.js";
 import { pageViewSchema } from "./analytics.validator.js";
 import {
   trackVisitorController,
@@ -11,6 +14,7 @@ import {
   getPageViewStatsController,
   getDailyJobStatsController,
   getDailyTeacherStatsController,
+  HasVistor,
 } from "./analytics.controller.js";
 
 const publicRouter = Router();
@@ -18,9 +22,10 @@ const adminRouter = Router();
 
 // Public analytics routes
 publicRouter.post("/visit", analyticsLimiter, trackVisitorController);
+publicRouter.post("/hasVisitor", generalLimiter, HasVistor);
 publicRouter.post(
   "/pageview",
-  analyticsLimiter,
+  generalLimiter,
   validate(pageViewSchema),
   trackPageViewController,
 );

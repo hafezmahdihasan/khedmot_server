@@ -7,31 +7,53 @@ import setCookie from "../../utils/setCookie.js";
 config();
 
 const trackVisitorController = asyncHandler(async (req, res) => {
-  // Check if visitor cookie already exists
-  if (req.cookies && req.cookies.visitor_id) {
+  try {
+    // Check if visitor cookie already exists
+    if (req.cookies && req.cookies.visitor_id) {
+      return res.status(StatusCodes.OK).json({
+        success: true,
+        message: "Visitor already tracked",
+        data: { isNew: false, visitorId: req.cookies.visitor_id },
+      });
+    }
+
+    const result = await AnalyticsService.trackVisitor(req);
+
+    setCookie(res, "visitor_id", result.visitorId, {
+      maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
+    });
+
     return res.status(StatusCodes.OK).json({
       success: true,
-      message: "Visitor already tracked",
-      data: { isNew: false, visitorId: req.cookies.visitor_id },
+      message: "Visitor tracked successfully",
+      data: { isNew: true, visitorId: result.visitorId },
+    });
+  } catch (err) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Visitor tracked Failed",
+      err,
     });
   }
+});
 
-  const result = await AnalyticsService.trackVisitor(req);
-
-  setCookie("visitor_id", result.visitorId, {
-    maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
-  });
-
+// Has Visitor-->
+const HasVistor = asyncHandler(async (req, res) => {
+  const visitorId = req.cookies?.visitor_id;
+  if (!visitorId) {
+    return res.status(StatusCodes.OK).json({
+      success: false,
+    });
+  }
   return res.status(StatusCodes.OK).json({
     success: true,
-    message: "Visitor tracked successfully",
-    data: { isNew: true, visitorId: result.visitorId },
   });
 });
 
 const trackPageViewController = asyncHandler(async (req, res) => {
   const visitorId = req.cookies?.visitor_id;
   const { page } = req.body;
+  // console.log({ visitorId });
   if (!visitorId) {
     return res.status(StatusCodes.BAD_REQUEST).json({
       success: false,
@@ -98,4 +120,5 @@ export {
   getPageViewStatsController,
   getDailyJobStatsController,
   getDailyTeacherStatsController,
+  HasVistor,
 };
