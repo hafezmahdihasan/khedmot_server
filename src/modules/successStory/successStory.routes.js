@@ -3,7 +3,6 @@ import { validate } from "../../middlewares/validate.js";
 import { protectTeacher, protectAdmin } from "../../middlewares/protect.js";
 import { authorizeAdmin } from "../../middlewares/authorize.js";
 import { upload } from "../../middlewares/upload.js";
-import { verifyRecaptchaMiddleware } from "../../middlewares/recaptcha.js";
 import {
   createStorySchema,
   updateStorySchema,
@@ -32,7 +31,6 @@ publicRouter.post(
   protectTeacher,
   upload.single("image"),
   validate(createStorySchema),
-  verifyRecaptchaMiddleware,
   createStoryController,
 );
 publicRouter.put(

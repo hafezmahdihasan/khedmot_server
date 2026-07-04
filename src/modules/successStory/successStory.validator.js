@@ -7,7 +7,6 @@ const createStorySchema = z.object({
   jobTitle: z.string().min(2, "Job title is required"),
   jobLocation: z.string().min(2, "Job location is required"),
   message: z.string().min(10, "Message must be at least 10 characters"),
-  recaptchaToken: z.string().min(1, "reCAPTCHA token is required"),
 });
 
 const updateStorySchema = z.object({
